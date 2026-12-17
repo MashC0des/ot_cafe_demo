@@ -6,11 +6,11 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { isSplashDone } from "@/components/Preloader";
 import { BRAND } from "@/data/cafeData";
-import { OddThreeEmblem } from "@/components/OddThreeMark";
 
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
-  const [baseDelay] = useState(() => (isSplashDone() ? 0.08 : 1.32));
+  const [baseDelay] = useState(() => (isSplashDone() ? 0.04 : 0.78));
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -22,124 +22,87 @@ export function HeroSection() {
     restDelta: 0.0005,
   });
 
-  const textY = useTransform(smoothProgress, [0, 1], [0, -45]);
-  const photoY = useTransform(smoothProgress, [0, 1], [0, 50]);
+  const imageScale = useTransform(smoothProgress, [0, 1], [1, 1.06]);
 
   return (
     <section
       ref={ref}
-      className="relative min-h-[100svh] w-full overflow-hidden dot-paper flex flex-col justify-between pt-20 pb-6 px-6 sm:px-10 md:px-14"
+      className="relative bg-white pt-16 border-b border-black/10"
     >
-      <div className="mx-auto max-w-6xl w-full flex-1 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center py-2">
-        {/* Left: Authentic OddThree voice + upright tight DM Sans */}
-        <motion.div
-          style={{ y: textY }}
-          className="md:col-span-6 space-y-6 lg:space-y-7"
-        >
-          <div className="flex items-center gap-3">
-            <OddThreeEmblem className="h-7 w-7 shrink-0" />
-            <p className="font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-[#B51A1A]">
-              OddThree Coffee Club · IWC, Vesu
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 py-10 sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          {/* Left Typography Block */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: baseDelay, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6 space-y-6"
+          >
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#B51A1A]">
+              IWC 310 · Vesu, Surat
             </p>
-          </div>
 
-          <h1 className="text-[2.75rem] sm:text-[3.7rem] lg:text-[4.2rem] font-normal leading-[1.01] tracking-[-0.035em] text-[#121213]">
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "105%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.85, delay: baseDelay, ease: [0.16, 1, 0.3, 1] }}
-                className="block"
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.02] tracking-[-0.035em] text-[#111111]">
+              Good coffee, better company. Brewed otherwise.
+            </h1>
+
+            <p className="max-w-md text-[15px] leading-relaxed text-[#555555]">
+              {BRAND.tagline} House-brewed kombucha, single-origin manual pours,
+              and a 100% vegetarian kitchen open daily until midnight.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/order"
+                className="inline-flex h-11 items-center justify-center bg-[#B51A1A] px-6 text-[13px] font-medium text-white transition-colors hover:bg-[#111111]"
               >
-                We weren&apos;t meant
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                initial={{ y: "105%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.85, delay: baseDelay + 0.09, ease: [0.16, 1, 0.3, 1] }}
-                className="block"
+                View Menu & Order
+              </Link>
+              <Link
+                href="/booking"
+                className="inline-flex h-11 items-center justify-center border border-black/20 px-6 text-[13px] font-medium text-[#111111] transition-colors hover:border-black"
               >
-                to do the ordinary<span className="text-[#B51A1A]">.</span>
-              </motion.span>
-            </span>
-          </h1>
+                Book a Table
+              </Link>
+            </div>
 
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: 0.6, delay: baseDelay + 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="h-[2px] w-14 origin-left bg-[#B51A1A]"
-          />
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: baseDelay + 0.28 }}
-            className="max-w-md text-[15px] leading-relaxed text-[#5C5E64]"
-          >
-            Exceptional specialty coffees, house-brewed kombucha, and a 100%
-            vegetarian kitchen on the 3rd floor of IWC—brewing daily until
-            midnight.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: baseDelay + 0.38 }}
-            className="flex flex-wrap items-center gap-3 pt-1"
-          >
-            <Link
-              href="/order"
-              className="inline-flex h-11 items-center justify-center bg-[#B51A1A] px-7 text-[13px] font-medium text-white transition-colors duration-300 hover:bg-[#121213]"
-            >
-              Explore menu
-            </Link>
-            <Link
-              href="/booking"
-              className="inline-flex h-11 items-center justify-center border border-[#121213]/30 px-7 text-[13px] font-medium text-[#121213] transition-colors duration-300 hover:border-[#B51A1A] hover:text-[#B51A1A]"
-            >
-              Book a table
-            </Link>
+            <div className="pt-6 border-t border-black/10 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs text-[#555555]">
+              <div>
+                <span className="block text-[#111111] font-medium">Hours</span>
+                <span>Daily 8:30 AM – 12 AM</span>
+              </div>
+              <div>
+                <span className="block text-[#111111] font-medium">Kitchen</span>
+                <span>100% Vegetarian</span>
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <span className="block text-[#111111] font-medium">Address</span>
+                <span>3rd Floor, IWC, VIP Rd</span>
+              </div>
+            </div>
           </motion.div>
-        </motion.div>
 
-        {/* Right: Signature Crimson Ceramic Espresso Pull */}
-        <motion.div
-          style={{ y: photoY }}
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, delay: baseDelay + 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="md:col-span-6 flex justify-center md:justify-end"
-        >
-          <div className="relative aspect-[4/5] w-full max-w-[360px] lg:max-w-[405px] overflow-hidden bg-[#ECEEF1] border-b-[3px] border-[#B51A1A]">
-            <Image
-              src="/images/odd-redcup.jpg"
-              alt="Espresso pulling into OddThree red ceramic cup"
-              fill
-              priority
-              className="object-cover transition-transform duration-1000 ease-out hover:scale-[1.03]"
-            />
-          </div>
-        </motion.div>
-      </div>
-
-      {/* Quiet bottom bar & 1px scroll hairline */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: baseDelay + 0.52, duration: 0.8 }}
-        className="mx-auto max-w-6xl w-full flex items-end justify-between font-mono text-[11px] tracking-[0.06em] uppercase text-[#5C5E64]"
-      >
-        <span>{BRAND.hours}</span>
-
-        <div className="relative h-7 w-px overflow-hidden bg-[#121213]/15" aria-hidden="true">
-          <span className="animate-cue absolute inset-x-0 top-0 h-3 bg-[#B51A1A]" />
+          {/* Right Clean Studio Photography */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: baseDelay + 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-6"
+          >
+            <div className="relative aspect-[4/4.6] sm:aspect-[5/4.8] w-full overflow-hidden bg-[#ECEEF1]">
+              <motion.div style={{ scale: imageScale }} className="h-full w-full">
+                <Image
+                  src="/images/odd-redcup.jpg"
+                  alt="Espresso pulling into OddThree red ceramic cup"
+                  fill
+                  priority
+                  className="object-cover"
+                />
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
-
-        <span className="hidden sm:inline text-[#B51A1A] font-medium">{BRAND.rating}</span>
-      </motion.div>
+      </div>
     </section>
   );
 }

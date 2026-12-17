@@ -5,7 +5,7 @@ import { SpacesSection } from "@/components/SpacesSection";
 import { MenuMarqueeSection } from "@/components/MenuMarqueeSection";
 import { ExperiencesSection } from "@/components/ExperiencesSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
-import { FaqSection } from "@/components/FaqSection";
+import { VisitSection } from "@/components/VisitSection";
 
 export default function HomePage() {
   return (
@@ -17,7 +17,7 @@ export default function HomePage() {
       <MenuMarqueeSection />
       <ExperiencesSection />
       <TestimonialsSection />
-      <FaqSection />
+      <VisitSection />
     </main>
   );
 }

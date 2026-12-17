@@ -1,75 +1,76 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { PHILOSOPHY_PILLARS } from "@/data/cafeData";
-import { StampArtwork } from "@/components/StampArtwork";
+import Image from "next/image";
+import Link from "next/link";
+import { BRAND } from "@/data/cafeData";
 
 export function PhilosophySection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    restDelta: 0.0005,
-  });
-
-  const leftY = useTransform(smoothProgress, [0, 1], [38, -32]);
-  const rightY = useTransform(smoothProgress, [0, 1], [-26, 28]);
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative min-h-[95svh] w-full bg-[#F6F6F4] py-24 sm:py-32 px-6 sm:px-10 md:px-14 flex items-center overflow-hidden"
-    >
-      <div className="mx-auto max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-12 items-center">
-        <motion.div
-          style={{ y: leftY }}
-          className="lg:col-span-7 space-y-12"
-        >
-          <div className="space-y-4">
-            <div className="h-[2px] w-12 bg-[#B51A1A]" />
-            <h2 className="text-4xl sm:text-5xl md:text-6xl leading-[1.02] font-normal tracking-[-0.035em] text-[#121213]">
-              Three odd founders. One coffee club<span className="text-[#B51A1A]">.</span>
-            </h2>
-            <p className="max-w-lg text-[15px] text-[#5C5E64] leading-relaxed pt-1">
-              We united with a vision of bringing the best coffees across the
-              world to Vesu, Surat. We are odd people, and we like odd stuff—so
-              we built a space that brews otherwise.
-            </p>
+    <section className="bg-[#F7F7F8] py-20 sm:py-28 border-b border-black/10">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Clean unframed concrete bar photograph */}
+        <div className="lg:col-span-6">
+          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E5E7EB]">
+            <Image
+              src="/images/odd-concrete.jpg"
+              alt="Minimalist raw concrete coffee counter at OddThree"
+              fill
+              className="object-cover"
+            />
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
-            {PHILOSOPHY_PILLARS.map((pillar, idx) => (
-              <motion.div
-                key={pillar.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: idx * 0.06 }}
-                className="border-l-2 border-[#B51A1A] pl-4"
-              >
-                <h3 className="text-xl sm:text-2xl font-normal tracking-[-0.02em] text-[#121213]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-1 font-mono text-[10px] tracking-[0.08em] uppercase text-[#B51A1A]">
-                  {pillar.subtitle}
-                </p>
-              </motion.div>
-            ))}
+        {/* Authentic founders narrative + crisp spec table */}
+        <div className="lg:col-span-6 space-y-6">
+          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#B51A1A]">
+            Our Story
+          </p>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.08] tracking-[-0.03em] text-[#111111]">
+            Three odd founders behind one neighborhood coffee club
+          </h2>
+          <p className="text-[15px] leading-relaxed text-[#555555]">
+            We united with a simple vision: bringing the best coffees across the
+            world to Surat without the stiffness of a typical specialty bar.
+            Raw concrete walls, warm indirect light, red ceramic cups, and
+            tables built to keep you staying a while.
+          </p>
+
+          <dl className="divide-y divide-black/10 border-y border-black/10 text-sm">
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-[#555555]">Manual Brews</dt>
+              <dd className="text-[#111111] font-medium">
+                V60, Kalita, AeroPress &amp; French Press
+              </dd>
+            </div>
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-[#555555]">House Cold Craft</dt>
+              <dd className="text-[#111111] font-medium">
+                Nitro, Barrel Cold Brew &amp; Kombucha
+              </dd>
+            </div>
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-[#555555]">Food Philosophy</dt>
+              <dd className="text-[#111111] font-medium">
+                100% Vegetarian All-Day Menu
+              </dd>
+            </div>
+            <div className="flex items-center justify-between py-3">
+              <dt className="text-[#555555]">Parking &amp; Access</dt>
+              <dd className="text-[#111111] font-medium">
+                Free Lot &amp; Street Parking · {BRAND.shortAddress}
+              </dd>
+            </div>
+          </dl>
+
+          <div className="pt-1">
+            <Link
+              href="/philosophy"
+              className="text-sm font-medium text-[#B51A1A] hover:underline underline-offset-4"
+            >
+              Read our story →
+            </Link>
           </div>
-        </motion.div>
-
-        <motion.div
-          style={{ y: rightY }}
-          className="lg:col-span-5 flex justify-center lg:justify-end"
-        >
-          <StampArtwork />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

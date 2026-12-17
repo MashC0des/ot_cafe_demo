@@ -22,19 +22,14 @@ export function TestimonialsSection() {
   const current = TESTIMONIALS[index];
 
   return (
-    <section className="relative min-h-[75svh] w-full bg-white py-24 sm:py-32 px-6 sm:px-10 md:px-14 flex items-center justify-center">
-      <div className="mx-auto max-w-4xl w-full">
-        <div className="flex items-baseline justify-between border-b border-[#B51A1A]/25 pb-4 mb-14">
-          <div className="flex items-baseline gap-4">
-            <h2 className="text-4xl sm:text-5xl font-normal tracking-[-0.03em] text-[#121213]">
-              Familiar faces<span className="text-[#B51A1A]">.</span>
-            </h2>
-            <span className="hidden sm:inline font-mono text-[11px] font-medium text-[#B51A1A]">
-              {BRAND.rating}
-            </span>
-          </div>
-          <span className="font-mono text-[11px] tabular-nums tracking-[0.08em] text-[#B51A1A]">
-            0{index + 1} / 0{TESTIMONIALS.length}
+    <section className="bg-white py-20 sm:py-28 border-b border-black/10">
+      <div className="mx-auto max-w-5xl px-6 sm:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-black/10 pb-5 mb-12">
+          <h2 className="text-2xl sm:text-3xl font-normal tracking-[-0.03em] text-[#111111]">
+            What Vesu says
+          </h2>
+          <span className="text-xs font-medium text-[#B51A1A]">
+            {BRAND.rating}
           </span>
         </div>
 
@@ -42,34 +37,29 @@ export function TestimonialsSection() {
           <button
             type="button"
             onClick={prev}
-            aria-label="Previous guest note"
-            className="group flex h-11 w-11 shrink-0 items-center justify-center border border-[#121213]/15 text-[#121213] transition-colors hover:border-[#B51A1A] hover:text-[#B51A1A] cursor-pointer"
+            aria-label="Previous review"
+            className="flex h-10 w-10 shrink-0 items-center justify-center border border-black/15 text-[#111111] transition-colors hover:border-[#B51A1A] hover:text-[#B51A1A] cursor-pointer"
           >
-            <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
+            <ArrowLeft className="h-4 w-4" />
           </button>
 
-          <div className="min-h-[210px] flex-1 flex items-center justify-center text-center overflow-hidden">
+          <div className="min-h-[180px] flex-1 flex items-center justify-center text-center overflow-hidden">
             <AnimatePresence mode="wait" custom={direction}>
               <motion.div
                 key={current.id}
                 custom={direction}
-                initial={{ opacity: 0, x: direction * 20 }}
+                initial={{ opacity: 0, x: direction * 18 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction * -20 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-5 max-w-2xl mx-auto"
+                exit={{ opacity: 0, x: direction * -18 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-4 max-w-2xl mx-auto"
               >
-                <h3 className="text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-[#121213]">
-                  {current.headline}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-[#5C5E64]">
-                  {current.quote}
+                <p className="text-xl sm:text-2xl font-normal leading-snug tracking-[-0.02em] text-[#111111]">
+                  &ldquo;{current.quote}&rdquo;
                 </p>
-                <div className="pt-2 text-xs tracking-[0.06em] uppercase text-[#121213]">
-                  <span>{current.author}</span>
-                  <span className="mx-2 text-[#5C5E64]">·</span>
-                  <span className="text-[#5C5E64]">{current.role}</span>
-                </div>
+                <p className="text-xs uppercase tracking-[0.08em] text-[#666666]">
+                  {current.author} · {current.role}
+                </p>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -77,10 +67,10 @@ export function TestimonialsSection() {
           <button
             type="button"
             onClick={next}
-            aria-label="Next guest note"
-            className="group flex h-11 w-11 shrink-0 items-center justify-center border border-[#121213]/15 text-[#121213] transition-colors hover:border-[#B51A1A] hover:text-[#B51A1A] cursor-pointer"
+            aria-label="Next review"
+            className="flex h-10 w-10 shrink-0 items-center justify-center border border-black/15 text-[#111111] transition-colors hover:border-[#B51A1A] hover:text-[#B51A1A] cursor-pointer"
           >
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </div>

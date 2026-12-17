@@ -24,7 +24,7 @@ const ibmMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "OddThree Coffee Club — Vesu, Surat",
   description:
-    "We weren't meant to do the ordinary, so we made a cafe that brews otherwise. Exceptional specialty coffees, house-brewed kombucha & 100% veg kitchen at IWC, Vesu.",
+    "Specialty coffees, house-brewed kombucha, and a 100% vegetarian kitchen on the 3rd floor of IWC, Vesu.",
 };
 
 export default function RootLayout({
@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${dmSans.variable} ${ibmMono.variable}`}>
-      <body className="font-sans antialiased bg-[#F6F6F4] text-[#121213]">
+      <body className="font-sans antialiased bg-white text-[#111111]">
         <CartProvider>
           <LenisProvider>
             <Navbar />

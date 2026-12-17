@@ -1,134 +1,77 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { EXPERIENCES } from "@/data/cafeData";
-import { VinylSketchSVG } from "@/components/VinylSketchSVG";
+import Link from "next/link";
 
-const SKETCH_PATHS: Record<string, string> = {
-  cowork: "/images/exp-cowork.jpg",
-  cupping: "/images/exp-cupping.jpg",
-  cinema: "/images/exp-cinema.jpg",
-  games: "/images/exp-games.jpg",
-  evenings: "/images/exp-evenings.jpg",
-};
+const GATHERINGS = [
+  {
+    title: "Reading Room",
+    when: "Thursdays · 4:00 – 6:00 PM",
+    partner: "with @openbook.srt",
+    description:
+      "Quiet communal reading hours on the concrete floor—bring whatever book you're into, grab a flat white, and unwind.",
+    image: "/images/space-study.jpg",
+  },
+  {
+    title: "The NOOSH Ritual",
+    when: "Weekend Pop-Ups",
+    partner: "Bite & Brew",
+    description:
+      "Collaborative food and coffee pairing sessions experimenting with citrus espresso remixes, house ferments, and small plates.",
+    image: "/images/menu-tartine.jpg",
+  },
+  {
+    title: "Manual Brew & Table Nights",
+    when: "Daily · 8:30 AM – 12:00 AM",
+    partner: "IWC 3rd Floor",
+    description:
+      "V60, Kalita, and AeroPress pours alongside chess tables and unplanned conversations that keep you here past midnight.",
+    image: "/images/odd-latte.jpg",
+  },
+];
 
 export function ExperiencesSection() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 28,
-    restDelta: 0.0005,
-  });
-
-  const x = useTransform(smoothProgress, [0, 1], ["6%", "-62%"]);
-
   return (
-    <section className="relative bg-[#121213] text-[#F6F6F4]">
-      {/* Desktop Sticky Horizontal Track */}
-      <div ref={containerRef} className="hidden md:block relative h-[340vh]">
-        <div className="sticky top-0 flex h-screen w-full flex-col justify-center overflow-hidden">
-          <div className="mx-auto w-full max-w-6xl px-14 pb-8 pt-6 flex items-baseline justify-between">
-            <h2 className="text-4xl lg:text-5xl font-normal tracking-[-0.035em] text-[#F6F6F4]">
-              Club gatherings<span className="text-[#E03535]">.</span>
+    <section className="bg-[#F7F7F8] py-20 sm:py-28 border-b border-black/10">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/10 pb-8 mb-12">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#B51A1A] mb-2">
+              Community
+            </p>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.03em] text-[#111111]">
+              Tables that keep you here
             </h2>
-            <span className="font-mono text-[11px] tabular-nums tracking-[0.1em] uppercase text-[#E03535]">
-              06
-            </span>
           </div>
-
-          <div className="w-full overflow-hidden">
-            <motion.div
-              style={{ x }}
-              className="flex gap-6 px-14 will-change-transform"
-            >
-              {EXPERIENCES.map((exp, idx) => (
-                <article
-                  key={exp.id}
-                  className="group flex h-[60vh] max-h-[510px] w-[360px] lg:w-[385px] shrink-0 flex-col justify-between bg-[#ECEEF1] border-t-[3px] border-[#B51A1A] p-8 text-[#121213]"
-                >
-                  <div>
-                    <div className="flex items-baseline justify-between border-b border-[#B51A1A]/25 pb-3 font-mono text-[10px] tracking-[0.08em] uppercase text-[#5C5E64]">
-                      <span>{exp.schedule}</span>
-                      <span className="tabular-nums font-medium text-[#B51A1A]">
-                        0{idx + 1}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 text-2xl font-normal tracking-[-0.025em] text-[#121213]">
-                      {exp.title}
-                    </h3>
-                    <p className="mt-2.5 text-[13px] leading-relaxed text-[#5C5E64]">
-                      {exp.description}
-                    </p>
-                  </div>
-
-                  <div className="relative mt-4 h-48 w-full overflow-hidden">
-                    {exp.sketchKey === "vinyl" ? (
-                      <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
-                        <VinylSketchSVG />
-                      </div>
-                    ) : (
-                      <Image
-                        src={SKETCH_PATHS[exp.sketchKey]}
-                        alt={exp.title}
-                        fill
-                        className="object-contain grayscale brightness-[1.09] contrast-[1.28] mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                    )}
-                  </div>
-                </article>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Swipeable Experience */}
-      <div className="md:hidden py-20 px-6 space-y-8">
-        <div className="flex items-baseline justify-between border-b border-white/15 pb-3">
-          <h2 className="text-3xl font-normal tracking-[-0.03em] text-[#F6F6F4]">
-            Club gatherings.
-          </h2>
-          <span className="font-mono text-[11px] tabular-nums text-white/55">06</span>
+          <Link
+            href="/journal"
+            className="text-sm font-medium text-[#111111] hover:text-[#B51A1A] transition-colors"
+          >
+            Club notes →
+          </Link>
         </div>
 
-        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-3">
-          {EXPERIENCES.map((exp, idx) => (
-            <article
-              key={exp.id}
-              className="flex h-[440px] w-[82vw] shrink-0 snap-center flex-col justify-between bg-[#ECEEF1] p-6 text-[#121213]"
-            >
-              <div>
-                <div className="flex items-baseline justify-between border-b border-[#121213]/12 pb-2.5 font-mono text-[10px] tracking-[0.08em] uppercase text-[#5C5E64]">
-                  <span>{exp.schedule}</span>
-                  <span className="tabular-nums text-[#B51A1A]">0{idx + 1}</span>
-                </div>
-                <h3 className="mt-4 text-xl font-normal tracking-[-0.02em] text-[#121213]">
-                  {exp.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#5C5E64]">
-                  {exp.description}
-                </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {GATHERINGS.map((item) => (
+            <article key={item.title} className="group flex flex-col">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECEEF1]">
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
               </div>
-              <div className="relative h-44 w-full overflow-hidden">
-                {exp.sketchKey === "vinyl" ? (
-                  <VinylSketchSVG />
-                ) : (
-                  <Image
-                    src={SKETCH_PATHS[exp.sketchKey]}
-                    alt={exp.title}
-                    fill
-                    className="object-contain grayscale brightness-[1.09] contrast-[1.28] mix-blend-multiply"
-                  />
-                )}
+              <div className="mt-4 flex items-center justify-between text-xs text-[#666666]">
+                <span className="font-medium text-[#B51A1A]">{item.when}</span>
+                <span>{item.partner}</span>
               </div>
+              <h3 className="mt-2 text-xl font-medium tracking-[-0.02em] text-[#111111]">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#555555]">
+                {item.description}
+              </p>
             </article>
           ))}
         </div>
