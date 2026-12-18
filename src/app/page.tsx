@@ -1,4 +1,3 @@
-import { Preloader } from "@/components/Preloader";
 import { HeroSection } from "@/components/HeroSection";
 import { PhilosophySection } from "@/components/PhilosophySection";
 import { SpacesSection } from "@/components/SpacesSection";
@@ -10,7 +9,6 @@ import { VisitSection } from "@/components/VisitSection";
 export default function HomePage() {
   return (
     <main className="relative w-full">
-      <Preloader />
       <HeroSection />
       <PhilosophySection />
       <SpacesSection />

@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { SchmucksEmblem } from "@/components/SchmucksMark";
+import { SchmucksStackedLogo } from "@/components/SchmucksMark";
 import { BRAND } from "@/data/cafeData";
 
 const NAV_LINKS = [
@@ -13,21 +13,13 @@ const NAV_LINKS = [
   { label: "Spaces", href: "/about" },
   { label: "Story", href: "/philosophy" },
   { label: "Reserve", href: "/booking" },
-  { label: "Journal", href: "/journal" },
+  { label: "Notes", href: "/journal" },
 ];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const { totalItems, openDrawer } = useCart();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -35,33 +27,26 @@ export function Navbar() {
 
   return (
     <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 h-16 transition-colors duration-200 ${
-          scrolled || menuOpen
-            ? "bg-white/95 backdrop-blur-md border-b border-black/10"
-            : "bg-white border-b border-black/8"
-        }`}
-      >
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6 sm:px-10">
+      <header className="fixed inset-x-0 top-0 z-50 h-[72px] bg-[#173F2D]/95 backdrop-blur-md border-b-2 border-[#F7C6D0]/25">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 text-sm font-medium tracking-[-0.02em] text-[#141514]"
+            className="inline-flex items-center gap-3 transition-transform hover:-rotate-2"
           >
-            <SchmucksEmblem className="h-7 w-7 shrink-0" />
-            <span>schmucks</span>
+            <SchmucksStackedLogo size="sm" />
           </Link>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-[13px] transition-colors ${
+                  className={`text-sm font-medium tracking-wide transition-colors ${
                     active
-                      ? "text-[#1B4332] font-medium"
-                      : "text-[#141514]/75 hover:text-[#1B4332]"
+                      ? "rounded-full bg-[#F7C6D0] px-3.5 py-1 text-[#173F2D]"
+                      : "text-[#FAF5EB]/85 hover:text-[#F7C6D0]"
                   }`}
                 >
                   {item.label}
@@ -72,7 +57,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={openDrawer}
-                className="bg-[#1B4332] px-3.5 py-1.5 text-[12px] font-medium text-[#F4B6C2] hover:bg-[#141514] transition-colors cursor-pointer"
+                className="rounded-full bg-[#F4D35E] border-2 border-[#14231B] px-4 py-1.5 text-xs font-bold uppercase text-[#14231B] shadow-[2px_2px_0px_#F7C6D0] hover:translate-y-0.5 transition cursor-pointer"
               >
                 Bag ({totalItems})
               </button>
@@ -84,7 +69,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={openDrawer}
-                className="bg-[#1B4332] px-3 py-1 text-[11px] font-medium text-[#F4B6C2] cursor-pointer"
+                className="rounded-full bg-[#F4D35E] px-3 py-1 text-xs font-bold text-[#14231B] cursor-pointer"
               >
                 Bag ({totalItems})
               </button>
@@ -93,29 +78,30 @@ export function Navbar() {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="p-1.5 text-[#141514] cursor-pointer"
+              className="rounded-full bg-[#F7C6D0] p-2 text-[#173F2D] cursor-pointer"
             >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-x-0 top-16 bottom-0 z-40 bg-white px-6 py-8 md:hidden flex flex-col justify-between">
-          <ul className="divide-y divide-black/10 border-y border-black/10">
+        <div className="fixed inset-x-0 top-[72px] bottom-0 z-40 bg-[#173F2D] px-6 py-8 md:hidden flex flex-col justify-between text-[#FAF5EB]">
+          <ul className="divide-y divide-[#F7C6D0]/20 border-y border-[#F7C6D0]/20">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block py-4 text-2xl font-normal tracking-[-0.02em] text-[#141514] hover:text-[#1B4332]"
+                  style={{ fontFamily: "var(--font-display)" }}
+                  className="block py-4 text-3xl font-bold text-[#F7C6D0] hover:text-[#F4D35E]"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="text-xs text-[#666666]">
+          <p className="font-mono text-xs text-[#F7C6D0]/80">
             {BRAND.shortAddress} · {BRAND.hours}
           </p>
         </div>

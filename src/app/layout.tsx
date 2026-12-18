@@ -1,28 +1,36 @@
 import type { Metadata } from "next";
-import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
+import { DynaPuff, Fredoka, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { LenisProvider } from "@/components/LenisProvider";
 import { CartProvider } from "@/context/CartContext";
+import { Preloader } from "@/components/Preloader";
 import { Navbar } from "@/components/Navbar";
 import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
 
-const dmSans = DM_Sans({
+const dynaPuff = DynaPuff({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-dm-sans",
+  weight: ["500", "600", "700"],
+  variable: "--font-dynapuff",
+  display: "swap",
+});
+
+const fredoka = Fredoka({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-fredoka",
   display: "swap",
 });
 
 const ibmMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-ibm-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "schmucks — Your Daily Neighbourhood Café · City Light, Surat",
+  title: "SCHMUCKS — Your Daily Neighbourhood Café · City Light, Surat",
   description:
     "Matcha, specialty coffee, and savoury snacccs in City Light Town, Surat. Open daily 7:30 AM – 11:30 PM. Come, get schmucked!",
 };
@@ -33,9 +41,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${ibmMono.variable}`}>
-      <body className="font-sans antialiased bg-white text-[#141514]">
+    <html
+      lang="en"
+      className={`${dynaPuff.variable} ${fredoka.variable} ${ibmMono.variable}`}
+    >
+      <body className="font-sans antialiased bg-[#FAF5EB] text-[#14231B]">
         <CartProvider>
+          {/* Rendered at root outside template.tsx so initial SSR HTML paints solid #173F2D with zero flash */}
+          <Preloader />
           <LenisProvider>
             <Navbar />
             <CartDrawer />
