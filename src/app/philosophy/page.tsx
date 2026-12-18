@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BRAND } from "@/data/cafeData";
+import { OddThreeAlienCoverCard } from "@/components/OddThreeMark";
 
 export default function PhilosophyPage() {
   return (
@@ -37,14 +37,9 @@ export default function PhilosophyPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECEEF1]">
-              <Image
-                src="/images/odd-latte.jpg"
-                alt="Signature red ceramic cup at OddThree Coffee Club"
-                fill
-                className="object-cover"
-              />
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <div className="w-full max-w-[420px]">
+              <OddThreeAlienCoverCard />
             </div>
           </div>
         </div>

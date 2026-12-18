@@ -12,10 +12,11 @@ export interface MenuItem {
   id: string;
   name: string;
   category:
-    | "Black & Manual Brews"
-    | "Milk & Remixed"
-    | "Matcha & Kombucha"
-    | "100% Veg Kitchen"
+    | "Japanese Style Sandos"
+    | "Open Toasts"
+    | "Bagels"
+    | "Country Loaf & Croissant"
+    | "Beverages"
     | "Shop the Odd Side";
   price: number;
   description: string;
@@ -25,12 +26,10 @@ export interface MenuItem {
   image: string;
 }
 
-export interface ExperienceItem {
-  id: string;
+export interface AddOnItem {
   title: string;
-  description: string;
-  schedule: string;
-  sketchKey: "vinyl" | "cowork" | "cupping" | "cinema" | "games" | "evenings";
+  price?: number;
+  details: string;
 }
 
 export interface TestimonialItem {
@@ -39,12 +38,6 @@ export interface TestimonialItem {
   quote: string;
   author: string;
   role: string;
-}
-
-export interface FaqItem {
-  id: string;
-  question: string;
-  answer: string;
 }
 
 export interface JournalPost {
@@ -72,25 +65,6 @@ export const BRAND = {
   hours: "Mon – Sun · 8:30 AM — 12:00 AM",
   rating: "4.8 ★ · 111+ Google Reviews",
 };
-
-export const PHILOSOPHY_PILLARS = [
-  {
-    title: "Odd Coffee",
-    subtitle: "V60, KALITA, AEROPRESS & NITRO",
-  },
-  {
-    title: "Odd People",
-    subtitle: "GOOD COFFEE. BETTER COMPANY.",
-  },
-  {
-    title: "Odd Place",
-    subtitle: "CONCRETE, WARM LIGHT & CALM",
-  },
-  {
-    title: "Odd Food",
-    subtitle: "100% VEGETARIAN ALL-DAY KITCHEN",
-  },
-];
 
 export const SPACES: SpaceItem[] = [
   {
@@ -138,234 +112,335 @@ export const SPACES: SpaceItem[] = [
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
+  // JAPANESE STYLE SANDOS
+  {
+    id: "egg-mayo-not-literally",
+    name: "egg mayo, not literally",
+    category: "Japanese Style Sandos",
+    price: 340,
+    description: "classic japanese style tofu, spiced mayo and parsley",
+    notes: "Japanese Style Sando · 100% Veg",
+    featured: true,
+    image: "/images/menu-tartine.jpg",
+  },
+  {
+    id: "kimchi-melt",
+    name: "kimchi melt",
+    category: "Japanese Style Sandos",
+    price: 350,
+    description: "korean kimchi, three cheese blend and spicy mayo",
+    notes: "Japanese Style Sando",
+    image: "/images/menu-tartine.jpg",
+  },
+  {
+    id: "jalapeno-popper",
+    name: "jalapeno popper",
+    category: "Japanese Style Sandos",
+    price: 340,
+    description: "fresh & pickled jalapeno cream cheese, cheese blend and parsley",
+    notes: "Japanese Style Sando",
+    mustTry: true,
+    image: "/images/menu-tartine.jpg",
+  },
+  {
+    id: "mushroom-and-slaw",
+    name: "mushroom & slaw",
+    category: "Japanese Style Sandos",
+    price: 360,
+    description: "sauteed mushrooms, spicy red cabbage slaw and smoked cheddar cheese slice",
+    notes: "Japanese Style Sando",
+    image: "/images/menu-tartine.jpg",
+  },
+  {
+    id: "gochujang-chickpea",
+    name: "gochujang chickpea",
+    category: "Japanese Style Sandos",
+    price: 380,
+    description: "smashed gochujang chickpea salad, caramelised onions and chilli crisp",
+    notes: "Japanese Style Sando",
+    image: "/images/menu-tartine.jpg",
+  },
+
+  // OPEN TOASTS
+  {
+    id: "avocado-toast",
+    name: "avocado toast",
+    category: "Open Toasts",
+    price: 390,
+    description: "guac, pickled onions and crumbled feta",
+    notes: "Open Toast",
+    image: "/images/menu-tartine.jpg",
+  },
+  {
+    id: "bruschetta",
+    name: "bruschetta",
+    category: "Open Toasts",
+    price: 350,
+    description: "fresh cherry tomatoes, onions, garlic and basil marinated in olive oil and balsamic vinaigrette topped with feta and balsamic glaze",
+    notes: "Open Toast",
+    image: "/images/menu-flatbread.jpg",
+  },
+  {
+    id: "beans-on-toast",
+    name: "beans on toast",
+    category: "Open Toasts",
+    price: 380,
+    description: "masala beans, pineapple salsa, arugula and shaved parmesan",
+    notes: "Open Toast",
+    image: "/images/menu-flatbread.jpg",
+  },
+  {
+    id: "shroom-toast",
+    name: "shroom toast",
+    category: "Open Toasts",
+    price: 420,
+    description: "creamy rich mushroom pate, sauteed mushrooms, fried onions, arugula and shaved parmesan",
+    notes: "Open Toast",
+    mustTry: true,
+    featured: true,
+    image: "/images/menu-tartine.jpg",
+  },
+
+  // BAGELS
+  {
+    id: "cream-cheese-bagel",
+    name: "cream cheese bagel",
+    category: "Bagels",
+    price: 280,
+    description: "classic herbed cream cheese",
+    notes: "Bagels",
+    image: "/images/menu-croissant.jpg",
+  },
+  {
+    id: "classic-veggie-bagel",
+    name: "classic veggie bagel",
+    category: "Bagels",
+    price: 300,
+    description: "herbed cream cheese, fresh veggies and smoked cheddar cheese slice",
+    notes: "Bagels",
+    image: "/images/menu-croissant.jpg",
+  },
+  {
+    id: "hummus-veggie-bagel",
+    name: "hummus & veggie bagel",
+    category: "Bagels",
+    price: 340,
+    description: "classic hummus, fresh veggies and chilli crisp",
+    notes: "Bagels",
+    image: "/images/menu-flatbread.jpg",
+  },
+  {
+    id: "chimichurri-bagel",
+    name: "chimichurri bagel",
+    category: "Bagels",
+    price: 340,
+    description: "classic chimichurri, tomatoes and shaved parmesan",
+    notes: "Bagels",
+    mustTry: true,
+    featured: true,
+    image: "/images/menu-flatbread.jpg",
+  },
+
+  // COUNTRY LOAF & CROISSANT
+  {
+    id: "fresh-pesto-sandwich",
+    name: "fresh pesto sandwich",
+    category: "Country Loaf & Croissant",
+    price: 390,
+    description: "fresh pesto, tomatoes, arugula and fresh mozzarella",
+    notes: "Country Loaf",
+    image: "/images/menu-flatbread.jpg",
+  },
+  {
+    id: "thecha-sandwich",
+    name: "thecha",
+    category: "Country Loaf & Croissant",
+    price: 390,
+    description: "Maharashtrian style spicy thecha chutney and cheese blend",
+    notes: "Country Loaf",
+    mustTry: true,
+    image: "/images/menu-flatbread.jpg",
+  },
+  {
+    id: "classic-grilled-cheese",
+    name: "classic grilled cheese",
+    category: "Country Loaf & Croissant",
+    price: 360,
+    description: "three cheese blend and fresh jalapeno served with chilli crisp",
+    notes: "Country Loaf",
+    image: "/images/menu-tartine.jpg",
+  },
+  {
+    id: "butter-croissant",
+    name: "butter croissant",
+    category: "Country Loaf & Croissant",
+    price: 250,
+    description: "laminated cultured-butter pastry baked flaky and golden every morning",
+    notes: "Croissant",
+    featured: true,
+    image: "/images/menu-croissant.jpg",
+  },
+  {
+    id: "chocolate-croissant",
+    name: "chocolate croissant",
+    category: "Country Loaf & Croissant",
+    price: 320,
+    description: "flaky laminated dough folded around rich dark chocolate batons",
+    notes: "Croissant",
+    image: "/images/menu-croissant.jpg",
+  },
+  {
+    id: "tomato-basil-croissant",
+    name: "tomato basil croissant",
+    category: "Country Loaf & Croissant",
+    price: 320,
+    description: "tomato, fresh basil, balsamic vinaigrette and smoked cheese.",
+    notes: "Croissant",
+    mustTry: true,
+    image: "/images/menu-cheesecake.jpg",
+  },
+
+  // BEVERAGES
   {
     id: "one-and-one",
-    name: "One & One",
-    category: "Milk & Remixed",
+    name: "one & one",
+    category: "Beverages",
     price: 310,
-    description:
-      "A single espresso served side by side with a velvety flat white in our signature red ceramic—experience the same roast two ways.",
-    notes: "Must Try · Dual Expression",
+    description: "single espresso served alongside a velvety flat white in our red ceramic cup",
+    notes: "Milk & Cold Coffee",
     mustTry: true,
     featured: true,
     image: "/images/odd-latte.jpg",
   },
   {
     id: "coffee-and-orange",
-    name: "Coffee & Orange",
-    category: "Milk & Remixed",
+    name: "coffee & orange",
+    category: "Beverages",
     price: 320,
-    description:
-      "Bright espresso layered over freshly pressed citrus and chilled aromatics—crisp, bitter-sweet, and unmistakably refreshing.",
-    notes: "Must Try · Coffee, Remixed",
+    description: "bright espresso layered over cold-pressed orange and chilled aromatics",
+    notes: "Coffee, Remixed",
     mustTry: true,
     featured: true,
     image: "/images/menu-yuzu.jpg",
   },
   {
+    id: "smoked-rosemary",
+    name: "smoked rosemary",
+    category: "Beverages",
+    price: 290,
+    description: "chilled espresso and tonic infused with fresh charred rosemary",
+    notes: "Coffee, Remixed",
+    mustTry: true,
+    image: "/images/menu-yuzu.jpg",
+  },
+  {
     id: "cold-foam-matcha",
-    name: "Cold Foam Matcha",
-    category: "Matcha & Kombucha",
+    name: "cold foam matcha",
+    category: "Beverages",
     price: 350,
-    description:
-      "Ceremonial-grade matcha whisked cold and topped with silky salted sweet cream foam. Available with oat or almond milk.",
-    notes: "Must Try · Beyond Coffee",
+    description: "ceremonial matcha whisked over milk and crowned with silky sweet cream foam",
+    notes: "Matcha",
     mustTry: true,
     featured: true,
     image: "/images/menu-matcha.jpg",
   },
   {
-    id: "shroom-toast",
-    name: "Shroom Toast",
-    category: "100% Veg Kitchen",
-    price: 420,
-    description:
-      "Country sourdough loaf layered with sautéed wild mushrooms, whipped savory cream, herbs, and aged parmesan shavings.",
-    notes: "Must Try · 100% Vegetarian",
-    mustTry: true,
-    featured: true,
-    image: "/images/menu-tartine.jpg",
-  },
-  {
-    id: "butter-croissant",
-    name: "Artisan Butter Croissant",
-    category: "100% Veg Kitchen",
-    price: 250,
-    description:
-      "Flaky laminated cultured-butter croissant baked fresh every morning—crisp golden layers with a tender honeycomb crumb.",
-    notes: "Bakery · Served Warm",
-    mustTry: true,
-    featured: true,
-    image: "/images/menu-croissant.jpg",
-  },
-  {
-    id: "nutella-biscoff-cheesecake",
-    name: "Nutella / Biscoff Cheesecake",
-    category: "100% Veg Kitchen",
-    price: 360,
-    description:
-      "Velvety baked cheesecake finished with rich hazelnut chocolate or caramelized Lotus Biscoff spread. Guilty pleasure.",
-    notes: "Dessert · Eggless",
-    featured: true,
-    image: "/images/menu-cheesecake.jpg",
-  },
-  {
-    id: "hummus-bowl",
-    name: "Hummus Bowl",
-    category: "100% Veg Kitchen",
-    price: 390,
-    description:
-      "Whipped chickpea hummus paired with roasted seasonal vegetables, crisp greens, warm country bread, and herb oil.",
-    notes: "Must Try · Wholesome",
-    mustTry: true,
-    featured: true,
-    image: "/images/menu-flatbread.jpg",
-  },
-  {
     id: "v60-pourover",
-    name: "V60 / Kalita / AeroPress",
-    category: "Black & Manual Brews",
+    name: "v60 / kalita / aeropress",
+    category: "Beverages",
     price: 260,
-    description:
-      "Hand-brewed filter coffee pulled to order across rotating single-origin beans—from deep chocolatey profiles to bright florals.",
-    notes: "Manual Brew · Ask Barista",
+    description: "manual filter pours across rotating single-origin roasts",
+    notes: "Manual Brew",
     image: "/images/menu-cortado.jpg",
   },
   {
     id: "nitro-brew",
-    name: "Nitro Brew",
-    category: "Black & Manual Brews",
+    name: "nitro brew",
+    category: "Beverages",
     price: 350,
-    description:
-      "Slow-steeped house cold brew infused with nitrogen for a cascading, Guinness-like velvety texture with zero dairy.",
-    notes: "Must Try · Cold Brew",
+    description: "nitrogen-infused cold brew with a smooth, cascading velvety crema",
+    notes: "Cold Brew",
     mustTry: true,
     image: "/images/odd-redcup.jpg",
-  },
-  {
-    id: "smoked-rosemary",
-    name: "Smoked Rosemary",
-    category: "Milk & Remixed",
-    price: 290,
-    description:
-      "Chilled espresso and botanical fizz kissed with charred fresh rosemary aroma—herbal, smoky, and crisp.",
-    notes: "Must Try · Coffee, Remixed",
-    mustTry: true,
-    image: "/images/menu-yuzu.jpg",
-  },
-  {
-    id: "mont-blanc",
-    name: "Mont Blanc",
-    category: "Milk & Remixed",
-    price: 330,
-    description:
-      "Signature house favourite balancing bold chilled espresso beneath whipped orange-zest and chocolate-dusted cream.",
-    notes: "House Favourite",
-    mustTry: true,
-    image: "/images/menu-cortado.jpg",
   },
   {
     id: "house-kombucha",
-    name: "House-Brewed Kombucha",
-    category: "Matcha & Kombucha",
+    name: "house-brewed kombucha",
+    category: "Beverages",
     price: 260,
-    description:
-      "Small-batch fermented probiotic tea brewed in-house with bright seasonal botanicals.",
-    notes: "Must Try · Fermented In-House",
+    description: "small-batch fermented tea brewed in-house with crisp botanicals",
+    notes: "Beyond Coffee",
     mustTry: true,
     image: "/images/menu-yuzu.jpg",
   },
+
+  // SHOP THE ODD SIDE
   {
-    id: "egg-mayo-not-literally",
-    name: "“egg mayo, not literally”",
-    category: "100% Veg Kitchen",
-    price: 340,
-    description:
-      "Our signature Japanese-style milk-bread sando crafted with seasoned silken tofu—100% vegetarian, surprisingly authentic.",
-    notes: "Japanese Sando · 100% Veg",
-    image: "/images/menu-tartine.jpg",
-  },
-  {
-    id: "thecha-toast",
-    name: "Thecha Open Toast",
-    category: "100% Veg Kitchen",
-    price: 390,
-    description:
-      "Artisan country loaf crowned with fiery Maharashtrian green chili-peanut thecha, creamy cheese, and micro-herbs.",
-    notes: "Must Try · Local Twist",
-    mustTry: true,
-    image: "/images/menu-flatbread.jpg",
-  },
-  {
-    id: "odd-side-beans",
-    name: "Roasted Filter & Espresso Beans",
+    id: "roasted-filter-beans",
+    name: "roasted filter coffee beans",
     category: "Shop the Odd Side",
     price: 650,
-    description:
-      "Take OddThree home—whole bean or custom-ground bags roasted for pour-overs, AeroPress, and home espresso.",
-    notes: "250g Bag · Ask for Roast",
+    description: "small-batch light & medium filter roasts—ask for current origin options",
+    notes: "Shop the Odd Side",
     image: "/images/odd-steelbar.jpg",
   },
   {
+    id: "roasted-espresso-beans",
+    name: "roasted espresso coffee beans",
+    category: "Shop the Odd Side",
+    price: 680,
+    description: "rich espresso blends dialed in for home machines & moka pots",
+    notes: "Shop the Odd Side",
+    image: "/images/odd-redcup.jpg",
+  },
+  {
     id: "cold-brew-bottle",
-    name: "House Cold Brew Bottle",
+    name: "cold brew bottle",
     category: "Shop the Odd Side",
     price: 480,
-    description:
-      "Ready-to-pour glass bottle of our 18-hour small-batch cold brew concentrate for your fridge at home.",
-    notes: "500ml Glass Bottle",
-    image: "/images/odd-redcup.jpg",
+    description: "ready-to-pour bottle of OddThree house cold brew + ask for brewing equipment & chocolate bars",
+    notes: "Shop the Odd Side",
+    image: "/images/odd-concrete.jpg",
   },
 ];
 
-export const EXPERIENCES: ExperienceItem[] = [
+export const SHOP_ODD_SIDE = [
+  "roasted filter coffee beans",
+  "roasted espresso coffee beans",
+  "coffee brewing equipment",
+  "cold brew bottle",
+  "chocolate bar",
+];
+
+export const ADD_ONS: AddOnItem[] = [
   {
-    id: "reading-room",
-    title: "Reading Room",
-    description:
-      "Silent communal reading sessions hosted with @openbook.srt—bring a book, pick a corner, and linger over a red cup.",
-    schedule: "Thursdays · 4 – 6 PM",
-    sketchKey: "cowork",
+    title: "beans options",
+    details: "ask our barista for beans options",
   },
   {
-    id: "noosh-ritual",
-    title: "The NOOSH Ritual",
-    description:
-      "Weekend bite-and-brew flavor experiments pairing small-batch menu creations with custom coffee remixes.",
-    schedule: "Pop-Up · Saturdays 2 PM",
-    sketchKey: "evenings",
+    title: "flavour options",
+    price: 40,
+    details: "vanilla; hazelnut; caramel",
   },
   {
-    id: "manual-brews",
-    title: "Manual Brew Bar",
-    description:
-      "Explore V60, Kalita, and AeroPress extractions side-by-side with our baristas—from chocolatey comfort to bright citrus.",
-    schedule: "Daily · 8:30 AM – 12 AM",
-    sketchKey: "cupping",
+    title: "double caffeine",
+    price: 120,
+    details: "double the amount of coffee used",
   },
   {
-    id: "table-nights",
-    title: "Unplanned Conversations",
-    description:
-      "Chess boards, familiar faces, and dark round tables that somehow keep you talking long past your first cup.",
-    schedule: "Evenings · Main Floor",
-    sketchKey: "games",
+    title: "milk options",
+    price: 60,
+    details: "distilled milk; oat milk; almond milk",
   },
   {
-    id: "vinyl-calm",
-    title: "Quiet Work Hours",
-    description:
-      "Calm music, concrete acoustics, steady power access, and thoughtful hospitality on the 3rd floor of IWC.",
-    schedule: "Daily · Daytime Focus",
-    sketchKey: "vinyl",
+    title: "zero sugar tonic",
+    price: 60,
+    details: "schweppes zero sugar indian tonic",
   },
   {
-    id: "balcony-late",
-    title: "Midnight on the Terrace",
-    description:
-      "House-brewed kombucha, Ice & Fire pours, and 60% dark hot chocolate out on the Vesu balcony until midnight.",
-    schedule: "Open Till 12:00 AM",
-    sketchKey: "cinema",
+    title: "sweetener options",
+    price: 50,
+    details: "jaggery syrup; honey",
   },
 ];
 
@@ -398,42 +473,9 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: "t4",
     headline: "100% vegetarian food that actually excites.",
     quote:
-      "The Thecha Open Toast and the tofu “egg mayo, not literally” sando prove you don't need ordinary cafe fare. Easily our go-to hangout in Vesu till midnight.",
+      "The Thecha sandwich and the tofu “egg mayo, not literally” sando prove you don't need ordinary cafe fare. Easily our go-to hangout in Vesu till midnight.",
     author: "Ananya Shah",
     role: "Community Member",
-  },
-];
-
-export const FAQS: FaqItem[] = [
-  {
-    id: "faq-1",
-    question: "Where is OddThree Coffee Club located and is parking available?",
-    answer:
-      "Find us on the 3rd Floor, Shop 310, IWC (International Wealth Centre), VIP Road, Vesu, Surat 395007. Both free parking-lot and street parking are available right at IWC.",
-  },
-  {
-    id: "faq-2",
-    question: "What are your daily hours?",
-    answer:
-      "We're open Monday through Sunday from 8:30 AM until 12:00 AM midnight—whether you're dropping in for an early morning flat white or a late-night kombucha on the terrace.",
-  },
-  {
-    id: "faq-3",
-    question: "Is the kitchen 100% vegetarian and do you have dairy-free options?",
-    answer:
-      "Yes—our entire food menu is 100% vegetarian (prices + 5% GST). For beverages, you can swap in oat milk, almond milk, or distilled milk (₹60), jaggery/honey (₹50), or zero-sugar tonic.",
-  },
-  {
-    id: "faq-4",
-    question: "Do you sell coffee beans and cold brew bottles to take home?",
-    answer:
-      "Yes—ask at the bar for “Shop the Odd Side”: roasted filter and espresso beans, brewing equipment, bottled cold brew, and house chocolate bars.",
-  },
-  {
-    id: "faq-5",
-    question: "How do we join Reading Room or reserve for a group?",
-    answer:
-      "Walk-ins are always welcome, or you can hold a table online here or message us directly on WhatsApp at +91 98988 11030.",
   },
 ];
 
@@ -462,7 +504,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
       "Beyond the classic flat white—how we build bright, zero-pretension cold espresso pairings for Surat's warm evenings.",
     body: [
       "Our “Coffee, Remixed” list started with a simple question: how do we showcase high-altitude floral and citrus notes in ways that feel crisp in 35°C afternoons?",
-      "Coffee & Orange pairs freshly pulled espresso with sweet-tart citrus; Smoked Rosemary layers charred botanical aromatics over chilled tonic; and Mont Blanc crowns cold espresso with orange-zest cream.",
+      "Coffee & Orange pairs freshly pulled espresso with sweet-tart citrus; Smoked Rosemary layers charred botanical aromatics over chilled tonic; and Nitro Brew delivers effortless velvet texture.",
     ],
   },
   {

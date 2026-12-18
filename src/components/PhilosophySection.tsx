@@ -3,14 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND } from "@/data/cafeData";
+import { OddThreeAlienCoverCard } from "@/components/OddThreeMark";
 
 export function PhilosophySection() {
   return (
     <section className="bg-[#F7F7F8] py-20 sm:py-28 border-b border-black/10">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Clean unframed concrete bar photograph */}
-        <div className="lg:col-span-6">
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#E5E7EB]">
+        {/* Authentic OddThree Red Alien Cover Card + Concrete Bar Photo */}
+        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+          <OddThreeAlienCoverCard />
+          <div className="relative aspect-[4/4.6] w-full overflow-hidden bg-[#E5E7EB]">
             <Image
               src="/images/odd-concrete.jpg"
               alt="Minimalist raw concrete coffee counter at OddThree"
