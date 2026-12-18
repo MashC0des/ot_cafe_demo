@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MENU_ITEMS, SHOP_ODD_SIDE, ADD_ONS, MenuItem } from "@/data/cafeData";
+import { MENU_ITEMS, ADD_ONS, MenuItem } from "@/data/cafeData";
 import { useCart } from "@/context/CartContext";
-import { MustTryStamp } from "@/components/OddThreeMark";
+import { SchmucksNewBadge } from "@/components/SchmucksMark";
 
 function MenuRow({
   item,
@@ -20,16 +20,16 @@ function MenuRow({
     >
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[15px] font-medium text-[#111111] group-hover:text-[#B51A1A] transition-colors">
+          <span className="text-[15px] font-medium text-[#141514] group-hover:text-[#1B4332] transition-colors">
             {item.name}
           </span>
-          {item.mustTry && <MustTryStamp />}
+          {item.isNew && <SchmucksNewBadge />}
         </div>
         <p className="mt-0.5 text-xs leading-snug text-[#666666]">
           {item.description}
         </p>
       </div>
-      <span className="font-mono text-sm font-medium tabular-nums text-[#111111] shrink-0 pt-0.5">
+      <span className="font-mono text-sm font-medium tabular-nums text-[#141514] shrink-0 pt-0.5">
         {item.price}
       </span>
     </li>
@@ -39,14 +39,11 @@ function MenuRow({
 export function MenuMarqueeSection() {
   const { addItem } = useCart();
 
-  const sandos = MENU_ITEMS.filter((m) => m.category === "Japanese Style Sandos");
-  const openToasts = MENU_ITEMS.filter((m) => m.category === "Open Toasts");
-  const bagels = MENU_ITEMS.filter((m) => m.category === "Bagels");
-  const countryAndCroissant = MENU_ITEMS.filter(
-    (m) => m.category === "Country Loaf & Croissant"
-  );
-  const countryLoaf = countryAndCroissant.slice(0, 3);
-  const croissants = countryAndCroissant.slice(3);
+  const coffee = MENU_ITEMS.filter((m) => m.category === "Coffee");
+  const specials = MENU_ITEMS.filter((m) => m.category === "House Specials").slice(0, 6);
+  const matcha = MENU_ITEMS.filter((m) => m.category === "Matcha");
+  const snacccs = MENU_ITEMS.filter((m) => m.category === "Snaccc?").slice(0, 5);
+  const desserts = MENU_ITEMS.filter((m) => m.category === "Desserts");
 
   const featured = MENU_ITEMS.filter((m) => m.featured);
   const looped = [...featured, ...featured];
@@ -56,88 +53,79 @@ export function MenuMarqueeSection() {
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/15 pb-6 mb-10">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#B51A1A] mb-2">
-              F O O D · 100% Vegetarian
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#1B4332] mb-2">
+              Sips &amp; Snacccs
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.03em] text-[#111111]">
-              On the Bar &amp; Kitchen
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.03em] text-[#141514]">
+              Schmucks Menu
             </h2>
           </div>
           <Link
             href="/order"
-            className="text-sm font-medium text-[#B51A1A] hover:underline underline-offset-4 self-start sm:self-auto"
+            className="text-sm font-medium text-[#1B4332] hover:underline underline-offset-4 self-start sm:self-auto"
           >
             Full menu &amp; order →
           </Link>
         </div>
 
-        {/* Authentic OddThree Crosshair Food Menu Grid */}
+        {/* Folded 2-Column Printed Schmucks Menu Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 border-b border-black/15">
-          {/* Top-Left: Japanese Style Sandos + Open Toasts */}
+          {/* Left Column: Coffee + Matcha + Desserts */}
           <div className="lg:pr-10 pb-10 lg:border-r border-black/15 space-y-10">
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#B51A1A] shrink-0">
-                  Japanese Style Sandos
-                </h3>
-                <div className="h-px flex-1 bg-black/20" />
+              <div className="inline-block bg-[#B52A2A] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white mb-4">
+                Coffee
               </div>
               <ul className="divide-y divide-black/6">
-                {sandos.map((item) => (
+                {coffee.map((item) => (
                   <MenuRow key={item.id} item={item} onSelect={addItem} />
                 ))}
               </ul>
             </div>
 
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#B51A1A] shrink-0">
-                  Bagels
-                </h3>
-                <div className="h-px flex-1 bg-black/20" />
+              <div className="inline-block bg-[#1B4332] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#F4B6C2] mb-4">
+                Matcha
               </div>
               <ul className="divide-y divide-black/6">
-                {bagels.slice(0, 2).map((item) => (
+                {matcha.map((item) => (
                   <MenuRow key={item.id} item={item} onSelect={addItem} />
                 ))}
               </ul>
             </div>
           </div>
 
-          {/* Top-Right: Open Toasts + remaining Bagels + Country Loaf / Croissant */}
+          {/* Right Column: House Specials + Snaccc? + Desserts */}
           <div className="lg:pl-10 pb-10 space-y-10">
             <div>
-              <div className="flex items-center gap-3 mb-4">
-                <div className="h-px flex-1 bg-black/20" />
-                <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#B51A1A] shrink-0">
-                  Open Toasts
-                </h3>
+              <div className="inline-block bg-[#B52A2A] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white mb-4">
+                House Specials
               </div>
               <ul className="divide-y divide-black/6">
-                {openToasts.map((item) => (
+                {specials.map((item) => (
                   <MenuRow key={item.id} item={item} onSelect={addItem} />
                 ))}
               </ul>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-2 border-t border-black/15">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 border-t border-black/15">
               <div>
-                <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#B51A1A] mb-3">
-                  Country Loaf
-                </h3>
+                <div className="inline-block bg-[#141514] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white mb-3">
+                  Snaccc?
+                </div>
                 <ul className="divide-y divide-black/6">
-                  {countryLoaf.map((item) => (
+                  {snacccs.map((item) => (
                     <MenuRow key={item.id} item={item} onSelect={addItem} />
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#B51A1A] mb-3">
-                  Croissant
-                </h3>
+                <div className="inline-block bg-[#B52A2A] px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-white mb-3">
+                  Desserts
+                </div>
                 <ul className="divide-y divide-black/6">
-                  {croissants.map((item) => (
+                  {desserts.map((item) => (
                     <MenuRow key={item.id} item={item} onSelect={addItem} />
                   ))}
                 </ul>
@@ -146,50 +134,42 @@ export function MenuMarqueeSection() {
           </div>
         </div>
 
-        {/* Shop the Odd Side + Crimson Add-Ons Panel (from printed beverage menu) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 py-12 mb-6 items-start">
-          <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="h-px w-8 bg-black/25" />
-              <h3 className="text-xs font-medium uppercase tracking-[0.18em] text-[#B51A1A]">
-                Shop the Odd Side
-              </h3>
-              <div className="h-px flex-1 bg-black/25" />
-            </div>
-            <p className="text-xs italic text-[#666666]">ask for options</p>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-2 border-l border-black/15 pl-4 text-sm text-[#111111]">
-              {SHOP_ODD_SIDE.map((item) => (
-                <span key={item} className="leading-snug">
-                  {item}
-                </span>
-              ))}
-            </div>
+        {/* Add-Ons Panel + Morning Takeaway Strip */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 py-12 mb-4 items-center">
+          <div className="lg:col-span-5 space-y-3">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#1B4332]">
+              Morning Takeaways?
+            </p>
+            <h3 className="text-2xl font-normal tracking-[-0.025em] text-[#141514]">
+              Quick Schmucks runs from 7:30 AM
+            </h3>
+            <p className="text-sm text-[#555555]">
+              Call <span className="font-mono text-[#141514]">92745-44599</span>{" "}
+              for curbside pickup or tap any menu item above to queue your order.
+            </p>
           </div>
 
-          <div className="lg:col-span-7 bg-[#B51A1A] text-white p-6 sm:p-8">
-            <h3 className="text-center text-xs font-medium uppercase tracking-[0.28em] mb-5">
-              A D D &nbsp; O N S
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 text-xs">
+          <div className="lg:col-span-7 bg-[#1B4332] text-white p-6 sm:p-8">
+            <div className="flex items-center justify-between border-b border-white/20 pb-3 mb-4">
+              <span className="text-xs font-medium uppercase tracking-[0.22em] text-[#F4B6C2]">
+                Add Ons
+              </span>
+              <span className="font-mono text-xs text-white/85">₹50 each</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs font-mono">
               {ADD_ONS.map((addon) => (
-                <div key={addon.title} className="border-b border-white/20 pb-2.5">
-                  <div className="flex items-baseline justify-between gap-2 font-mono uppercase tracking-[0.08em]">
-                    <span className="font-medium">{addon.title}</span>
-                    {addon.price && <span className="tabular-nums">{addon.price}</span>}
-                  </div>
-                  <p className="mt-1 text-white/80">{addon.details}</p>
+                <div key={addon.title} className="flex items-baseline justify-between border-b border-white/15 pb-2">
+                  <span>{addon.title}</span>
+                  <span className="text-[#F4B6C2]">{addon.price}</span>
                 </div>
               ))}
             </div>
-            <p className="mt-5 text-center text-[11px] text-white/85">
-              5% GST applicable on all items · kindly inform our team about any allergies
-            </p>
           </div>
         </div>
       </div>
 
-      {/* Clean Unbadged Photo Strip */}
-      <div className="marquee-wrapper w-full overflow-hidden pb-16 pt-4">
+      {/* Unbadged Horizontal Photo Strip */}
+      <div className="marquee-wrapper w-full overflow-hidden pb-16 pt-2">
         <div className="animate-marquee flex w-max gap-5 px-3">
           {looped.map((item, idx) => (
             <div
@@ -212,7 +192,7 @@ export function MenuMarqueeSection() {
                 />
               </div>
               <div className="mt-2.5 flex items-baseline justify-between gap-3">
-                <span className="text-sm font-medium text-[#111111] group-hover:text-[#B51A1A] transition-colors truncate">
+                <span className="text-sm font-medium text-[#141514] group-hover:text-[#1B4332] transition-colors truncate">
                   {item.name}
                 </span>
                 <span className="font-mono text-xs tabular-nums text-[#666666] shrink-0">
@@ -224,12 +204,12 @@ export function MenuMarqueeSection() {
         </div>
       </div>
 
-      {/* Signature OddThree Crimson Band */}
-      <div className="w-full overflow-hidden bg-[#B51A1A] py-3.5 text-white">
+      {/* Signature Forest-Green Ticker Band */}
+      <div className="w-full overflow-hidden bg-[#1B4332] py-3.5 text-[#F4B6C2]">
         <div className="animate-marquee flex w-max items-center gap-8 text-[12px] font-medium tracking-[0.14em] uppercase">
           {Array.from({ length: 10 }).map((_, i) => (
             <span key={i} className="whitespace-nowrap">
-              ODD COFFEE · ODD PEOPLE · ODD PLACE · ODD FOOD · GOOD COFFEE, BETTER COMPANY ·
+              MATCHA · COFFEE · SAVOURY · COME, GET SCHMUCKED · 7:30 AM – 11:30 PM ·
             </span>
           ))}
         </div>

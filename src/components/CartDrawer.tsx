@@ -48,7 +48,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed right-0 top-0 bottom-0 z-[80] flex w-full max-w-md flex-col bg-white text-[#111111] border-l border-black/10"
+            className="fixed right-0 top-0 bottom-0 z-[80] flex w-full max-w-md flex-col bg-white text-[#141514] border-l border-black/10"
             aria-label="Order Bag"
           >
             <div className="flex items-center justify-between border-b border-black/10 px-6 py-5">
@@ -57,7 +57,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={handleClose}
                 aria-label="Close bag"
-                className="flex h-8 w-8 items-center justify-center text-[#111111] hover:text-[#B51A1A] cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center text-[#141514] hover:text-[#1B4332] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -70,13 +70,13 @@ export function CartDrawer() {
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#555555]">
                   {fulfillment === "pickup"
-                    ? "Your shots are being pulled at the bar (3rd Floor, IWC, Vesu). Ready in ~12 minutes."
-                    : "Confirmed for table service at OddThree Coffee Club."}
+                    ? "Your cups & snacccs are queued at Schmucks (L4, City Light). Ready for curbside pickup in ~10 minutes."
+                    : "Confirmed for table service at Schmucks."}
                 </p>
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="mt-8 h-11 bg-[#B51A1A] px-7 text-[13px] font-medium text-white hover:bg-[#111111] transition-colors cursor-pointer"
+                  className="mt-8 h-11 bg-[#1B4332] px-7 text-[13px] font-medium text-[#F4B6C2] hover:bg-[#141514] hover:text-white transition-colors cursor-pointer"
                 >
                   Done
                 </button>
@@ -94,22 +94,22 @@ export function CartDrawer() {
                       onClick={() => setFulfillment("pickup")}
                       className={`py-2.5 transition cursor-pointer ${
                         fulfillment === "pickup"
-                          ? "bg-[#111111] text-white"
-                          : "text-[#555555] hover:text-[#111111]"
+                          ? "bg-[#1B4332] text-[#F4B6C2]"
+                          : "text-[#555555] hover:text-[#141514]"
                       }`}
                     >
-                      Bar Pickup
+                      Curbside Takeaway
                     </button>
                     <button
                       type="button"
                       onClick={() => setFulfillment("delivery")}
                       className={`py-2.5 transition cursor-pointer ${
                         fulfillment === "delivery"
-                          ? "bg-[#111111] text-white"
-                          : "text-[#555555] hover:text-[#111111]"
+                          ? "bg-[#1B4332] text-[#F4B6C2]"
+                          : "text-[#555555] hover:text-[#141514]"
                       }`}
                     >
-                      Table Service
+                      At the Table
                     </button>
                   </div>
                 </div>
@@ -139,7 +139,7 @@ export function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => updateQty(item.id, -1)}
-                            className="flex h-6 w-6 items-center justify-center border border-black/20 hover:bg-[#111111] hover:text-white transition cursor-pointer"
+                            className="flex h-6 w-6 items-center justify-center border border-black/20 hover:bg-[#1B4332] hover:text-white transition cursor-pointer"
                             aria-label="Decrease quantity"
                           >
                             <Minus className="h-3 w-3" />
@@ -148,7 +148,7 @@ export function CartDrawer() {
                           <button
                             type="button"
                             onClick={() => updateQty(item.id, 1)}
-                            className="flex h-6 w-6 items-center justify-center border border-black/20 hover:bg-[#111111] hover:text-white transition cursor-pointer"
+                            className="flex h-6 w-6 items-center justify-center border border-black/20 hover:bg-[#1B4332] hover:text-white transition cursor-pointer"
                             aria-label="Increase quantity"
                           >
                             <Plus className="h-3 w-3" />
@@ -162,7 +162,7 @@ export function CartDrawer() {
                         <button
                           type="button"
                           onClick={() => removeItem(item.id)}
-                          className="text-[11px] text-[#666666] hover:text-[#B51A1A] cursor-pointer"
+                          className="text-[11px] text-[#666666] hover:text-[#B52A2A] cursor-pointer"
                         >
                           Remove
                         </button>
@@ -173,9 +173,7 @@ export function CartDrawer() {
 
                 <div className="border-t border-black/10 px-6 py-5 space-y-4">
                   <div className="flex items-baseline justify-between text-sm">
-                    <span className="text-xs text-[#555555]">
-                      Subtotal (+5% GST)
-                    </span>
+                    <span className="text-xs text-[#555555]">Subtotal</span>
                     <span className="font-mono text-lg font-medium tabular-nums">
                       ₹{subtotal}
                     </span>
@@ -183,7 +181,7 @@ export function CartDrawer() {
                   <button
                     type="button"
                     onClick={handleCheckout}
-                    className="h-12 w-full bg-[#B51A1A] text-[13px] font-medium text-white transition-colors hover:bg-[#111111] cursor-pointer"
+                    className="h-12 w-full bg-[#1B4332] text-[13px] font-medium text-[#F4B6C2] transition-colors hover:bg-[#141514] hover:text-white cursor-pointer"
                   >
                     Confirm Order
                   </button>

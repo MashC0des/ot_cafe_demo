@@ -3,56 +3,56 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const GATHERINGS = [
+const MOMENTS = [
   {
-    title: "Reading Room",
-    when: "Thursdays · 4:00 – 6:00 PM",
-    partner: "with @openbook.srt",
+    title: "Quick Schmucks Runs",
+    when: "Daily · From 7:30 AM",
+    tag: "Call 92745-44599",
     description:
-      "Quiet communal reading hours on the concrete floor—bring whatever book you're into, grab a flat white, and unwind.",
-    image: "/images/space-study.jpg",
+      "Morning curbside takeaways in signature green-straw cups and 4-cup carriers before work or lectures.",
+    image: "/images/odd-redcup.jpg",
   },
   {
-    title: "The NOOSH Ritual",
-    when: "Weekend Pop-Ups",
-    partner: "Bite & Brew",
+    title: "Clocked In For The Day",
+    when: "Solo Dates & Work",
+    tag: "Schmucks Inside",
     description:
-      "Collaborative food and coffee pairing sessions experimenting with citrus espresso remixes, house ferments, and small plates.",
-    image: "/images/menu-tartine.jpg",
+      "Bring your laptop or a good book—matcha clouds, double chocolate cookies, and calm indoor seating.",
+    image: "/images/odd-steelbar.jpg",
   },
   {
-    title: "Manual Brew & Table Nights",
-    when: "Daily · 8:30 AM – 12:00 AM",
-    partner: "IWC 3rd Floor",
+    title: "Saturdays = Tiramisu",
+    when: "Every Saturday",
+    tag: "Limited Batch · ₹290",
     description:
-      "V60, Kalita, and AeroPress pours alongside chess tables and unplanned conversations that keep you here past midnight.",
-    image: "/images/odd-latte.jpg",
+      "Espresso-soaked layers with rich mascarpone cream—only on Saturdays until the tray sells out.",
+    image: "/images/menu-cheesecake.jpg",
   },
 ];
 
 export function ExperiencesSection() {
   return (
-    <section className="bg-[#F7F7F8] py-20 sm:py-28 border-b border-black/10">
+    <section className="bg-[#F9F7F2] py-20 sm:py-28 border-b border-black/10">
       <div className="mx-auto max-w-7xl px-6 sm:px-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/10 pb-8 mb-12">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#B51A1A] mb-2">
-              Community
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#1B4332] mb-2">
+              @getschmucked
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.03em] text-[#111111]">
-              Tables that keep you here
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.03em] text-[#141514]">
+              Daily rituals at City Light
             </h2>
           </div>
           <Link
             href="/journal"
-            className="text-sm font-medium text-[#111111] hover:text-[#B51A1A] transition-colors"
+            className="text-sm font-medium text-[#141514] hover:text-[#1B4332] transition-colors"
           >
-            Club notes →
+            Read café notes →
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {GATHERINGS.map((item) => (
+          {MOMENTS.map((item) => (
             <article key={item.title} className="group flex flex-col">
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ECEEF1]">
                 <Image
@@ -63,10 +63,10 @@ export function ExperiencesSection() {
                 />
               </div>
               <div className="mt-4 flex items-center justify-between text-xs text-[#666666]">
-                <span className="font-medium text-[#B51A1A]">{item.when}</span>
-                <span>{item.partner}</span>
+                <span className="font-medium text-[#1B4332]">{item.when}</span>
+                <span>{item.tag}</span>
               </div>
-              <h3 className="mt-2 text-xl font-medium tracking-[-0.02em] text-[#111111]">
+              <h3 className="mt-2 text-xl font-medium tracking-[-0.02em] text-[#141514]">
                 {item.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#555555]">

@@ -38,51 +38,52 @@ export function HeroSection() {
             transition={{ duration: 0.65, delay: baseDelay, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6 space-y-6"
           >
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#B51A1A]">
-              IWC 310 · Vesu, Surat
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#1B4332]">
+              City Light Town · Athwa, Surat
             </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.02] tracking-[-0.035em] text-[#111111]">
-              Good coffee, better company. Brewed otherwise.
+            <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-normal leading-[1.02] tracking-[-0.035em] text-[#141514]">
+              Your daily neighbourhood café. Come, get schmucked.
             </h1>
 
             <p className="max-w-md text-[15px] leading-relaxed text-[#555555]">
-              {BRAND.tagline} House-brewed kombucha, single-origin manual pours,
-              and a 100% vegetarian kitchen open daily until midnight.
+              Matcha clouds, Vietnamese coffees, house-special cold brews, and
+              sourdough schmuckwiches beside Ashok Pan—open daily from 7:30 AM
+              until 11:30 PM.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/order"
-                className="inline-flex h-11 items-center justify-center bg-[#B51A1A] px-6 text-[13px] font-medium text-white transition-colors hover:bg-[#111111]"
+                className="inline-flex h-11 items-center justify-center bg-[#1B4332] px-6 text-[13px] font-medium text-[#F4B6C2] transition-colors hover:bg-[#141514] hover:text-white"
               >
-                View Menu & Order
+                Explore Menu &amp; Order
               </Link>
               <Link
                 href="/booking"
-                className="inline-flex h-11 items-center justify-center border border-black/20 px-6 text-[13px] font-medium text-[#111111] transition-colors hover:border-black"
+                className="inline-flex h-11 items-center justify-center border border-black/20 px-6 text-[13px] font-medium text-[#141514] transition-colors hover:border-[#1B4332] hover:text-[#1B4332]"
               >
-                Book a Table
+                Book / Takeaway
               </Link>
             </div>
 
             <div className="pt-6 border-t border-black/10 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs text-[#555555]">
               <div>
-                <span className="block text-[#111111] font-medium">Hours</span>
-                <span>Daily 8:30 AM – 12 AM</span>
+                <span className="block text-[#141514] font-medium">Hours</span>
+                <span>Daily 7:30 AM – 11:30 PM</span>
               </div>
               <div>
-                <span className="block text-[#111111] font-medium">Kitchen</span>
-                <span>100% Vegetarian</span>
+                <span className="block text-[#141514] font-medium">Focus</span>
+                <span>Matcha · Coffee · Snaccc?</span>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <span className="block text-[#111111] font-medium">Address</span>
-                <span>3rd Floor, IWC, VIP Rd</span>
+                <span className="block text-[#141514] font-medium">Takeaway</span>
+                <span className="font-mono">{BRAND.phone}</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Right Clean Studio Photography */}
+          {/* Right Signature Matcha Cloud Photography */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,8 +93,8 @@ export function HeroSection() {
             <div className="relative aspect-[4/4.6] sm:aspect-[5/4.8] w-full overflow-hidden bg-[#ECEEF1]">
               <motion.div style={{ scale: imageScale }} className="h-full w-full">
                 <Image
-                  src="/images/odd-redcup.jpg"
-                  alt="Espresso pulling into OddThree red ceramic cup"
+                  src="/images/menu-matcha.jpg"
+                  alt="Iced Matcha Cloud at Schmucks City Light"
                   fill
                   priority
                   className="object-cover"

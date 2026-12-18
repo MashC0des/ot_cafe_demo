@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { OddThreeEmblem } from "@/components/OddThreeMark";
+import { SchmucksEmblem } from "@/components/SchmucksMark";
+import { BRAND } from "@/data/cafeData";
 
 const NAV_LINKS = [
   { label: "Menu", href: "/order" },
@@ -44,10 +45,10 @@ export function Navbar() {
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6 sm:px-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 text-sm font-medium tracking-[-0.02em] text-[#111111]"
+            className="inline-flex items-center gap-2.5 text-sm font-medium tracking-[-0.02em] text-[#141514]"
           >
-            <OddThreeEmblem className="h-6 w-6 shrink-0" />
-            <span>OddThree</span>
+            <SchmucksEmblem className="h-7 w-7 shrink-0" />
+            <span>schmucks</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
@@ -59,8 +60,8 @@ export function Navbar() {
                   href={item.href}
                   className={`text-[13px] transition-colors ${
                     active
-                      ? "text-[#B51A1A] font-medium"
-                      : "text-[#111111]/75 hover:text-[#111111]"
+                      ? "text-[#1B4332] font-medium"
+                      : "text-[#141514]/75 hover:text-[#1B4332]"
                   }`}
                 >
                   {item.label}
@@ -71,7 +72,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={openDrawer}
-                className="bg-[#B51A1A] px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#111111] transition-colors cursor-pointer"
+                className="bg-[#1B4332] px-3.5 py-1.5 text-[12px] font-medium text-[#F4B6C2] hover:bg-[#141514] transition-colors cursor-pointer"
               >
                 Bag ({totalItems})
               </button>
@@ -83,7 +84,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={openDrawer}
-                className="bg-[#B51A1A] px-3 py-1 text-[11px] font-medium text-white cursor-pointer"
+                className="bg-[#1B4332] px-3 py-1 text-[11px] font-medium text-[#F4B6C2] cursor-pointer"
               >
                 Bag ({totalItems})
               </button>
@@ -92,7 +93,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="p-1.5 text-[#111111] cursor-pointer"
+              className="p-1.5 text-[#141514] cursor-pointer"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -107,7 +108,7 @@ export function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="block py-4 text-2xl font-normal tracking-[-0.02em] text-[#111111] hover:text-[#B51A1A]"
+                  className="block py-4 text-2xl font-normal tracking-[-0.02em] text-[#141514] hover:text-[#1B4332]"
                 >
                   {item.label}
                 </Link>
@@ -115,7 +116,7 @@ export function Navbar() {
             ))}
           </ul>
           <p className="text-xs text-[#666666]">
-            3rd Floor, 310, IWC, VIP Rd, Vesu, Surat · Daily 8:30 AM – 12:00 AM
+            {BRAND.shortAddress} · {BRAND.hours}
           </p>
         </div>
       )}

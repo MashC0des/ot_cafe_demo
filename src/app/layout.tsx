@@ -9,7 +9,7 @@ import { Footer } from "@/components/Footer";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "700"],
   variable: "--font-dm-sans",
   display: "swap",
 });
@@ -22,9 +22,9 @@ const ibmMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OddThree Coffee Club — Vesu, Surat",
+  title: "schmucks — Your Daily Neighbourhood Café · City Light, Surat",
   description:
-    "Specialty coffees, house-brewed kombucha, and a 100% vegetarian kitchen on the 3rd floor of IWC, Vesu.",
+    "Matcha, specialty coffee, and savoury snacccs in City Light Town, Surat. Open daily 7:30 AM – 11:30 PM. Come, get schmucked!",
 };
 
 export default function RootLayout({
@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${dmSans.variable} ${ibmMono.variable}`}>
-      <body className="font-sans antialiased bg-white text-[#111111]">
+      <body className="font-sans antialiased bg-white text-[#141514]">
         <CartProvider>
           <LenisProvider>
             <Navbar />

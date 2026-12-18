@@ -8,7 +8,7 @@
 @layer base {
   html {
     background-color: #ffffff;
-    color: #111111;
+    color: #141514;
     scroll-behavior: auto;
   }
 
@@ -32,7 +32,7 @@
   body {
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #111111;
+    color: #141514;
     overflow-x: clip;
     font-kerning: normal;
     text-rendering: optimizeLegibility;
@@ -50,8 +50,8 @@
   }
 
   ::selection {
-    background-color: #b51a1a;
-    color: #ffffff;
+    background-color: #1B4332;
+    color: #F4B6C2;
   }
 }
 
