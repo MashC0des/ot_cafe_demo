@@ -2,111 +2,127 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { BRAND } from "@/data/cafeData";
 import { SchmucksSnoopyIcon } from "@/components/SchmucksMark";
 
-export function HeroSection() {
-  return (
-    <section className="relative bg-[#173F2D] text-[#FAF5EB] pt-[72px] overflow-hidden">
-      <div className="mx-auto max-w-7xl px-6 sm:px-10 py-12 sm:py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left: Giant Bouncy Schmucks Display Letters */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#F7C6D0]/15 border border-[#F7C6D0]/40 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F7C6D0]">
-              <span>City Light Town · Athwa, Surat</span>
-            </div>
+const SNOOPY_LINES = [
+  "Come, get schmucked!",
+  "If he has money for GTA 6, he has money for your matcha.",
+  "Tiramisu? Only on Saturdays.",
+  "Morning coffee run? Call 92745-44599.",
+  "Oat & Almond milk? Always here.",
+];
 
+export function HeroSection() {
+  const [lineIdx, setLineIdx] = useState(0);
+
+  return (
+    <section className="relative bg-[#173F2D] text-[#FAF5EB] pt-16 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-6 sm:px-10 py-14 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left: Pure bold type, zero AI pill badges */}
+          <div className="lg:col-span-6 space-y-6">
             <h1
               style={{ fontFamily: "var(--font-display)" }}
-              className="text-5xl sm:text-6xl lg:text-[4.8rem] font-bold leading-[0.94] tracking-[-0.02em] text-[#F7C6D0]"
+              className="text-5xl sm:text-7xl lg:text-[5.2rem] font-bold leading-[0.9] tracking-[-0.02em] text-[#F7C6D0]"
             >
-              COME,
+              MATCHA.
               <br />
-              GET
+              COFFEE.
               <br />
-              <span className="text-[#FAF5EB]">SCHMUCKED!</span>
+              <span className="text-[#FAF5EB]">SNACCC?</span>
             </h1>
 
             <p className="max-w-md text-base sm:text-lg leading-relaxed text-[#FAF5EB]/85">
-              Your daily neighbourhood café for matcha clouds, Vietnamese
-              coffees, quirky house specials, and sourdough schmuckwiches—7:30
-              AM to 11:30 PM.
+              Your daily neighbourhood café beside Ashok Pan in City Light
+              Town, Surat—brewing 7:30 AM to 11:30 PM.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
                 href="/order"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#F7C6D0] border-2 border-[#14231B] px-7 text-sm font-bold text-[#173F2D] shadow-[4px_4px_0px_#FAF5EB] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+                className="inline-flex h-12 items-center justify-center bg-[#F7C6D0] px-7 text-sm font-bold text-[#173F2D] transition-transform hover:-rotate-1"
               >
-                Explore Menu &amp; Order
+                Explore Menu
               </Link>
               <Link
                 href="/booking"
-                className="inline-flex h-12 items-center justify-center rounded-full border-2 border-[#FAF5EB]/65 px-7 text-sm font-semibold text-[#FAF5EB] transition-colors hover:bg-[#FAF5EB] hover:text-[#173F2D]"
+                className="inline-flex h-12 items-center justify-center border-2 border-[#FAF5EB]/60 px-7 text-sm font-semibold text-[#FAF5EB] transition-colors hover:bg-[#FAF5EB] hover:text-[#173F2D]"
               >
-                Book / Takeaway
+                Morning Takeaway
               </Link>
             </div>
 
-            <div className="pt-5 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-[#FAF5EB]/15 font-mono text-xs text-[#F7C6D0]/90">
-              <span>DAILY · 7:30 AM – 11:30 PM</span>
-              <span>CALL {BRAND.phone}</span>
-            </div>
+            <p className="pt-4 font-mono text-xs text-[#F7C6D0]/80">
+              {BRAND.shortAddress} · {BRAND.hours}
+            </p>
           </div>
 
-          {/* Right: Odd-Shaped Photo Collage (Blob + Arch + Tilted Badge) */}
-          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[420px] sm:min-h-[490px]">
-            {/* Main Organic Blob Photo: Matcha Cloud */}
+          {/* Right: Giant Odd-Shaped Photo Cutouts + Interactive Snoopy */}
+          <div className="lg:col-span-6 relative flex items-center justify-center min-h-[430px] sm:min-h-[510px]">
+            {/* Huge Organic Blob: Matcha Cloud */}
             <motion.div
-              whileHover={{ rotate: 1, scale: 1.02 }}
+              whileHover={{ rotate: 2, scale: 1.02 }}
               transition={{ duration: 0.4 }}
-              className="relative w-[300px] sm:w-[375px] aspect-square overflow-hidden shape-blob-a border-[4px] border-[#F7C6D0] bg-[#FAF5EB] shadow-2xl"
+              className="relative w-[310px] sm:w-[400px] aspect-square overflow-hidden shape-blob-a bg-[#FAF5EB]"
             >
               <Image
                 src="/images/menu-matcha.jpg"
-                alt="Iced Matcha Cloud at Schmucks"
+                alt="Iced Matcha Cloud"
                 fill
                 priority
                 className="object-cover"
               />
             </motion.div>
 
-            {/* Secondary Arch Photo Overlapping Bottom-Left */}
+            {/* Giant Arch Cutout Overlapping Lower-Left: Espresso Pull */}
             <motion.div
-              whileHover={{ rotate: -4, scale: 1.04 }}
+              whileHover={{ rotate: -5, scale: 1.04 }}
               transition={{ duration: 0.4 }}
-              className="absolute -bottom-2 left-1 sm:left-4 w-[145px] sm:w-[175px] aspect-[3/3.8] overflow-hidden shape-arch border-[3px] border-[#FAF5EB] bg-[#14231B] shadow-[6px_6px_0px_#F4D35E] -rotate-6"
+              className="absolute -bottom-3 left-0 sm:left-2 w-[155px] sm:w-[190px] aspect-[3/3.8] overflow-hidden shape-arch bg-[#14231B] -rotate-6"
             >
               <Image
                 src="/images/odd-redcup.jpg"
-                alt="Espresso pull at Schmucks"
+                alt="Espresso pour at Schmucks"
                 fill
                 className="object-cover"
               />
             </motion.div>
 
-            {/* Playful Snoopy-Sticker Pill Overlapping Top-Right */}
-            <div className="absolute top-2 right-1 sm:right-4 rotate-6 rounded-full bg-[#F4D35E] border-2 border-[#14231B] px-4 py-2 flex items-center gap-2 text-[#14231B] shadow-[4px_4px_0px_#14231B]">
-              <SchmucksSnoopyIcon className="h-7 w-7" />
-              <div className="leading-tight">
-                <span
-                  style={{ fontFamily: "var(--font-display)" }}
-                  className="block text-xs font-bold uppercase"
-                >
-                  4.4 ★ Surat
-                </span>
-                <span className="font-mono text-[9px] uppercase">
-                  Matcha · Coffee
-                </span>
+            {/* Interactive Snoopy Wall Art Speech Bubble (Click to cycle!) */}
+            <button
+              type="button"
+              onClick={() => setLineIdx((i) => (i + 1) % SNOOPY_LINES.length)}
+              className="group absolute -top-2 right-0 sm:right-2 max-w-[235px] text-left cursor-pointer"
+              aria-label="Tap Snoopy for a note"
+            >
+              <div className="flex items-start gap-2.5 bg-[#FAF5EB] text-[#14231B] p-3.5 rotate-3 transition-transform group-hover:rotate-0 shadow-[4px_4px_0px_#F7C6D0]">
+                <SchmucksSnoopyIcon className="h-9 w-9 shrink-0 transition-transform group-hover:-rotate-12" />
+                <div>
+                  <AnimatePresence mode="wait">
+                    <motion.p
+                      key={lineIdx}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      className="text-xs font-medium leading-snug text-[#173F2D]"
+                    >
+                      &ldquo;{SNOOPY_LINES[lineIdx]}&rdquo;
+                    </motion.p>
+                  </AnimatePresence>
+                  <span className="mt-1 block font-mono text-[9px] uppercase text-[#14231B]/55">
+                    tap snoopy
+                  </span>
+                </div>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Signature Green & Pink Checkerboard Divider */}
-      <div className="checker-green-pink h-6 w-full" />
+      <div className="checker-green-pink h-5 w-full" />
     </section>
   );
 }

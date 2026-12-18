@@ -10,10 +10,8 @@ import { BRAND } from "@/data/cafeData";
 
 const NAV_LINKS = [
   { label: "Menu", href: "/order" },
-  { label: "Spaces", href: "/about" },
-  { label: "Story", href: "/philosophy" },
-  { label: "Reserve", href: "/booking" },
-  { label: "Notes", href: "/journal" },
+  { label: "Wall", href: "/#inside-wall" },
+  { label: "Visit", href: "/booking" },
 ];
 
 export function Navbar() {
@@ -27,25 +25,25 @@ export function Navbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 h-[72px] bg-[#173F2D]/95 backdrop-blur-md border-b-2 border-[#F7C6D0]/25">
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-5 sm:px-10">
+      <header className="fixed inset-x-0 top-0 z-50 h-16 bg-[#173F2D]/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-6 sm:px-10">
           <Link
             href="/"
-            className="inline-flex items-center gap-3 transition-transform hover:-rotate-2"
+            className="inline-flex items-center transition-transform hover:-rotate-3"
           >
             <SchmucksStackedLogo size="sm" />
           </Link>
 
-          <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+          <nav aria-label="Primary" className="hidden sm:flex items-center gap-8">
             {NAV_LINKS.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium tracking-wide transition-colors ${
+                  className={`text-sm font-medium transition-colors ${
                     active
-                      ? "rounded-full bg-[#F7C6D0] px-3.5 py-1 text-[#173F2D]"
+                      ? "text-[#F7C6D0]"
                       : "text-[#FAF5EB]/85 hover:text-[#F7C6D0]"
                   }`}
                 >
@@ -57,19 +55,19 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={openDrawer}
-                className="rounded-full bg-[#F4D35E] border-2 border-[#14231B] px-4 py-1.5 text-xs font-bold uppercase text-[#14231B] shadow-[2px_2px_0px_#F7C6D0] hover:translate-y-0.5 transition cursor-pointer"
+                className="font-mono text-xs font-semibold uppercase text-[#173F2D] bg-[#F7C6D0] px-3 py-1 cursor-pointer hover:bg-[#FAF5EB] transition-colors"
               >
                 Bag ({totalItems})
               </button>
             )}
           </nav>
 
-          <div className="flex md:hidden items-center gap-3">
+          <div className="flex sm:hidden items-center gap-3">
             {totalItems > 0 && (
               <button
                 type="button"
                 onClick={openDrawer}
-                className="rounded-full bg-[#F4D35E] px-3 py-1 text-xs font-bold text-[#14231B] cursor-pointer"
+                className="font-mono text-xs font-bold bg-[#F7C6D0] text-[#173F2D] px-2.5 py-1 cursor-pointer"
               >
                 Bag ({totalItems})
               </button>
@@ -78,23 +76,23 @@ export function Navbar() {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="rounded-full bg-[#F7C6D0] p-2 text-[#173F2D] cursor-pointer"
+              className="p-1.5 text-[#F7C6D0] cursor-pointer"
             >
-              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-x-0 top-[72px] bottom-0 z-40 bg-[#173F2D] px-6 py-8 md:hidden flex flex-col justify-between text-[#FAF5EB]">
-          <ul className="divide-y divide-[#F7C6D0]/20 border-y border-[#F7C6D0]/20">
+        <div className="fixed inset-x-0 top-16 bottom-0 z-40 bg-[#173F2D] px-6 py-8 sm:hidden flex flex-col justify-between text-[#FAF5EB]">
+          <ul className="space-y-4">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   style={{ fontFamily: "var(--font-display)" }}
-                  className="block py-4 text-3xl font-bold text-[#F7C6D0] hover:text-[#F4D35E]"
+                  className="block py-2 text-3xl font-bold text-[#F7C6D0]"
                 >
                   {item.label}
                 </Link>
