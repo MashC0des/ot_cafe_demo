@@ -174,32 +174,63 @@ const SEED_ORDERS: CoffeeOrder[] = [
   },
 ];
 
-function ensureStore(): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+// Global in-memory fallback for serverless/read-only hosts (e.g. Vercel demo)
+const globalForOrders = globalThis as typeof globalThis & {
+  __schmucksOrdersMemory?: CoffeeOrder[];
+};
+
+function sortNewest(orders: CoffeeOrder[]): CoffeeOrder[] {
+  return [...orders].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+}
+
+function loadInitialOrders(): CoffeeOrder[] {
+  try {
+    if (fs.existsSync(ORDERS_FILE)) {
+      const raw = fs.readFileSync(ORDERS_FILE, "utf-8");
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return sortNewest(parsed);
+    }
+  } catch {
+    // ignore read errors on serverless hosts
   }
-  if (!fs.existsSync(ORDERS_FILE)) {
-    fs.writeFileSync(ORDERS_FILE, JSON.stringify(SEED_ORDERS, null, 2), "utf-8");
-  }
+  return sortNewest(SEED_ORDERS);
 }
 
 export function readOrders(): CoffeeOrder[] {
-  ensureStore();
-  try {
-    const raw = fs.readFileSync(ORDERS_FILE, "utf-8");
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.sort(
-      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
-  } catch {
-    return [];
+  // Always prefer local disk when writable/present, fall back to memory on Vercel
+  if (!globalForOrders.__schmucksOrdersMemory) {
+    globalForOrders.__schmucksOrdersMemory = loadInitialOrders();
   }
+  try {
+    if (fs.existsSync(ORDERS_FILE)) {
+      const raw = fs.readFileSync(ORDERS_FILE, "utf-8");
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        // Keep memory synced if local file was updated externally
+        if (!process.env.VERCEL) {
+          globalForOrders.__schmucksOrdersMemory = sortNewest(parsed);
+        }
+      }
+    }
+  } catch {
+    // fall back to in-memory copy
+  }
+  return sortNewest(globalForOrders.__schmucksOrdersMemory);
 }
 
 export function writeOrders(orders: CoffeeOrder[]): void {
-  ensureStore();
-  fs.writeFileSync(ORDERS_FILE, JSON.stringify(orders, null, 2), "utf-8");
+  const sorted = sortNewest(orders);
+  globalForOrders.__schmucksOrdersMemory = sorted;
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(ORDERS_FILE, JSON.stringify(sorted, null, 2), "utf-8");
+  } catch {
+    // Read-only filesystem (Vercel): safely stay in memory for live demo
+  }
 }
 
 export function generateOrderCode(existing: CoffeeOrder[]): string {

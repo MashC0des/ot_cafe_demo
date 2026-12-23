@@ -26,30 +26,52 @@ export const PRESET_MENU_IMAGES: Array<{ label: string; src: string }> = [
 const DATA_DIR = path.join(process.cwd(), "data");
 const MENU_FILE = path.join(DATA_DIR, "menu.json");
 
-function ensureMenuStore(): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+// Global in-memory fallback for serverless/read-only hosts (e.g. Vercel demo)
+const globalForMenu = globalThis as typeof globalThis & {
+  __schmucksMenuMemory?: MenuItem[];
+};
+
+function loadInitialMenu(): MenuItem[] {
+  try {
+    if (fs.existsSync(MENU_FILE)) {
+      const raw = fs.readFileSync(MENU_FILE, "utf-8");
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch {
+    // ignore read errors on serverless hosts
   }
-  if (!fs.existsSync(MENU_FILE)) {
-    fs.writeFileSync(MENU_FILE, JSON.stringify(MENU_ITEMS, null, 2), "utf-8");
-  }
+  return [...MENU_ITEMS];
 }
 
 export function readMenuItems(): MenuItem[] {
-  ensureMenuStore();
-  try {
-    const raw = fs.readFileSync(MENU_FILE, "utf-8");
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [...MENU_ITEMS];
-    return parsed;
-  } catch {
-    return [...MENU_ITEMS];
+  if (!globalForMenu.__schmucksMenuMemory) {
+    globalForMenu.__schmucksMenuMemory = loadInitialMenu();
   }
+  try {
+    if (fs.existsSync(MENU_FILE) && !process.env.VERCEL) {
+      const raw = fs.readFileSync(MENU_FILE, "utf-8");
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        globalForMenu.__schmucksMenuMemory = parsed;
+      }
+    }
+  } catch {
+    // fall back to in-memory copy
+  }
+  return [...globalForMenu.__schmucksMenuMemory];
 }
 
 export function writeMenuItems(items: MenuItem[]): void {
-  ensureMenuStore();
-  fs.writeFileSync(MENU_FILE, JSON.stringify(items, null, 2), "utf-8");
+  globalForMenu.__schmucksMenuMemory = [...items];
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(MENU_FILE, JSON.stringify(items, null, 2), "utf-8");
+  } catch {
+    // Read-only filesystem (Vercel): safely stay in memory for live demo
+  }
 }
 
 export function createUniqueMenuId(name: string, existing: MenuItem[]): string {
