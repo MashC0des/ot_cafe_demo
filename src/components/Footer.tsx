@@ -21,6 +21,11 @@ export function Footer() {
               </p>
               <ul className="space-y-2 text-[#FAF5EB]/85">
                 <li>
+                  <Link href="/book-coffee" className="hover:text-[#F7C6D0]">
+                    Book Coffee
+                  </Link>
+                </li>
+                <li>
                   <Link href="/order" className="hover:text-[#F7C6D0]">
                     Menu &amp; Bag
                   </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { MENU_ITEMS, ADD_ONS, BRAND, MenuItem } from "@/data/cafeData";
 import { useCart } from "@/context/CartContext";
@@ -24,13 +24,25 @@ const CARD_SHAPES = [
 ];
 
 export default function OrderPage() {
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(MENU_ITEMS);
   const [activeCat, setActiveCat] = useState<"All" | MenuItem["category"]>("All");
   const { addItem, totalItems, openDrawer, subtotal } = useCart();
 
+  useEffect(() => {
+    fetch("/api/menu", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.items)) {
+          setMenuItems(data.items);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const filtered =
     activeCat === "All"
-      ? MENU_ITEMS
-      : MENU_ITEMS.filter((item) => item.category === activeCat);
+      ? menuItems
+      : menuItems.filter((item) => item.category === activeCat);
 
   return (
     <main className="min-h-screen bg-[#FAF5EB] pt-28 pb-24 px-6 sm:px-10">

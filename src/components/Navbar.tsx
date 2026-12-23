@@ -10,6 +10,7 @@ import { BRAND } from "@/data/cafeData";
 
 const NAV_LINKS = [
   { label: "Menu", href: "/order" },
+  { label: "Book Coffee", href: "/book-coffee" },
   { label: "Wall", href: "/#inside-wall" },
   { label: "Visit", href: "/booking" },
 ];

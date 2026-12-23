@@ -1,0 +1,263 @@
+[
+  {
+    "id": "vietnamese",
+    "name": "Vietnamese",
+    "category": "Coffee",
+    "price": 160,
+    "description": "bold espresso over chilled condensed milk & crystal ice",
+    "featured": true,
+    "image": "/images/odd-redcup.jpg"
+  },
+  {
+    "id": "espresso",
+    "name": "Espresso (I/H)",
+    "category": "Coffee",
+    "price": 100,
+    "description": "bright double pull, hot or iced",
+    "image": "/images/odd-redcup.jpg"
+  },
+  {
+    "id": "latte-cappuccino",
+    "name": "Latte / Cappuccino / Flat White",
+    "category": "Coffee",
+    "price": 150,
+    "description": "silky textured milk & house roast",
+    "image": "/images/menu-cortado.jpg"
+  },
+  {
+    "id": "house-cold-coffee",
+    "name": "House Cold Coffee",
+    "category": "Coffee",
+    "price": 150,
+    "description": "classic city light iced coffee run",
+    "image": "/images/menu-cortado.jpg"
+  },
+  {
+    "id": "cold-brew-tonic",
+    "name": "Cold Brew Tonic",
+    "category": "Coffee",
+    "price": 190,
+    "description": "slow cold brew over crisp tonic",
+    "image": "/images/menu-yuzu.jpg"
+  },
+  {
+    "id": "roasted-hazelnut-latte",
+    "name": "Roasted Hazelnut Latte (I/H)",
+    "category": "Coffee",
+    "price": 200,
+    "description": "toasted hazelnut warmth, hot or iced",
+    "image": "/images/menu-cortado.jpg"
+  },
+  {
+    "id": "coffee-cloud",
+    "name": "Coffee Cloud",
+    "category": "House Specials",
+    "price": 248,
+    "description": "coconut water + airy espresso coffee foam",
+    "featured": true,
+    "image": "/images/menu-yuzu.jpg"
+  },
+  {
+    "id": "cran-brew",
+    "name": "Cran Brew",
+    "category": "House Specials",
+    "price": 218,
+    "description": "cranberry juice + cold brew + tonic",
+    "featured": true,
+    "image": "/images/menu-yuzu.jpg"
+  },
+  {
+    "id": "deja-brew",
+    "name": "Deja Brew",
+    "category": "House Specials",
+    "price": 190,
+    "description": "sea salt + lemon + cold brew tonic",
+    "image": "/images/menu-yuzu.jpg"
+  },
+  {
+    "id": "sunkissed",
+    "name": "Sunkissed",
+    "category": "House Specials",
+    "price": 200,
+    "description": "cold brew + peach + berries + citrusy lemon kick",
+    "isNew": true,
+    "image": "/images/menu-yuzu.jpg"
+  },
+  {
+    "id": "g-and-t",
+    "name": "G&T",
+    "category": "House Specials",
+    "price": 228,
+    "description": "obviously not a g&t, but will make you addicted",
+    "image": "/images/menu-yuzu.jpg"
+  },
+  {
+    "id": "popcorn-latte",
+    "name": "Popcorn Latte",
+    "category": "House Specials",
+    "price": 248,
+    "description": "caramel latte + popcorn foam on top",
+    "image": "/images/menu-cortado.jpg"
+  },
+  {
+    "id": "cereal-latte",
+    "name": "Cereal Latte",
+    "category": "House Specials",
+    "price": 230,
+    "description": "childhood cereal + espresso + mocha",
+    "image": "/images/menu-cortado.jpg"
+  },
+  {
+    "id": "barely-baileys",
+    "name": "Barely Baileys",
+    "category": "House Specials",
+    "price": 240,
+    "description": "the schmuck's version of baileys",
+    "image": "/images/menu-cortado.jpg"
+  },
+  {
+    "id": "cookie-butter-latte",
+    "name": "Cookie Butter Latte",
+    "category": "House Specials",
+    "price": 260,
+    "description": "a buttery latte with serious cookie energy",
+    "isNew": true,
+    "image": "/images/menu-cortado.jpg"
+  },
+  {
+    "id": "matcha-cloud",
+    "name": "Matcha Cloud",
+    "category": "Matcha",
+    "price": 200,
+    "description": "chilled matcha crowned with silky cold cream foam",
+    "featured": true,
+    "image": "/images/menu-matcha.jpg"
+  },
+  {
+    "id": "pookie-berry-matcha",
+    "name": "Strawberry / Pookie Berry Matcha",
+    "category": "Matcha",
+    "price": 260,
+    "description": "strawberry crush layered beneath vibrant chilled matcha",
+    "featured": true,
+    "image": "/images/menu-matcha.jpg"
+  },
+  {
+    "id": "the-green-flag",
+    "name": "The Green Flag",
+    "category": "Matcha",
+    "price": 240,
+    "description": "pure green-flag iced matcha energy",
+    "image": "/images/menu-matcha.jpg"
+  },
+  {
+    "id": "peach-please",
+    "name": "Peach Please",
+    "category": "Matcha",
+    "price": 240,
+    "description": "sweet stone-fruit peach meets earthy matcha",
+    "image": "/images/menu-matcha.jpg"
+  },
+  {
+    "id": "bobo-girl-matcha",
+    "name": "Bobo Girl Matcha",
+    "category": "Matcha",
+    "price": 270,
+    "description": "creamy house signature blend (try with oat milk)",
+    "image": "/images/menu-matcha.jpg"
+  },
+  {
+    "id": "biscoff-shake",
+    "name": "Biscoff / Nutella Shake",
+    "category": "Frappe & Shake",
+    "price": 220,
+    "description": "thick blended Lotus Biscoff or rich Nutella cream",
+    "image": "/images/menu-cortado.jpg"
+  },
+  {
+    "id": "mixed-berry-shake",
+    "name": "Mixed Berry Shake",
+    "category": "Frappe & Shake",
+    "price": 220,
+    "description": "cold blended berries & cream",
+    "image": "/images/menu-matcha.jpg"
+  },
+  {
+    "id": "sourdough-schmuckwich",
+    "name": "The Sourdough Schmuckwich",
+    "category": "Snaccc?",
+    "price": 250,
+    "description": "pesto + sundried tomatoes + cheddar cheese",
+    "featured": true,
+    "image": "/images/menu-flatbread.jpg"
+  },
+  {
+    "id": "jalapeno-cheddar-bagel",
+    "name": "Jalapeno Cheddar Bagel",
+    "category": "Snaccc?",
+    "price": 200,
+    "description": "toasted bagel with cheddar & punchy jalapeños",
+    "featured": true,
+    "image": "/images/menu-croissant.jpg"
+  },
+  {
+    "id": "thecha-grilled-cheese",
+    "name": "Thecha Grilled Cheese",
+    "category": "Snaccc?",
+    "price": 220,
+    "description": "spicy thecha + molten cheese + golden toasted brioche bread",
+    "isNew": true,
+    "image": "/images/menu-tartine.jpg"
+  },
+  {
+    "id": "bombay-sourdough",
+    "name": "Bombay Sourdough",
+    "category": "Snaccc?",
+    "price": 240,
+    "description": "classic bombay sandwich, but make it sourdough",
+    "image": "/images/menu-flatbread.jpg"
+  },
+  {
+    "id": "shroom-toast",
+    "name": "Shroom Toast",
+    "category": "Snaccc?",
+    "price": 220,
+    "description": "sauteed savoury mushrooms on crisp country toast",
+    "image": "/images/menu-tartine.jpg"
+  },
+  {
+    "id": "pesto-paneer",
+    "name": "Pesto Paneer",
+    "category": "Snaccc?",
+    "price": 248,
+    "description": "grilled paneer + fresh pesto + tomatoes + melted cheese",
+    "isNew": true,
+    "image": "/images/menu-flatbread.jpg"
+  },
+  {
+    "id": "tiramisu",
+    "name": "Tiramisu (Only on Saturdays)",
+    "category": "Desserts",
+    "price": 290,
+    "description": "espresso-soaked layers & mascarpone—saturdays only",
+    "featured": true,
+    "image": "/images/menu-cheesecake.jpg"
+  },
+  {
+    "id": "banana-bread",
+    "name": "Banana Bread",
+    "category": "Desserts",
+    "price": 190,
+    "description": "topped with peanut butter & granola",
+    "isNew": true,
+    "image": "/images/menu-cheesecake.jpg"
+  },
+  {
+    "id": "double-chocolate-cookie",
+    "name": "Double Chocolate Cookie",
+    "category": "Desserts",
+    "price": 130,
+    "description": "gooey dark chocolate chunk cookie",
+    "image": "/images/menu-croissant.jpg"
+  }
+]

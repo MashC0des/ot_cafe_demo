@@ -1,0 +1,156 @@
+[
+  {
+    "id": "ord-1798017374244-eo5a6",
+    "orderCode": "SCH-1005",
+    "customerName": "deep patel",
+    "customerPhone": "9824908176",
+    "fulfillment": "Curbside Takeaway",
+    "pickupTime": "ASAP (~10 mins)",
+    "items": [
+      {
+        "id": "vietnamese",
+        "name": "Vietnamese",
+        "category": "Coffee",
+        "price": 160,
+        "quantity": 1,
+        "image": "/images/odd-redcup.jpg"
+      }
+    ],
+    "subtotal": 160,
+    "status": "Pending",
+    "createdAt": "2026-12-23T09:16:14.244Z",
+    "updatedAt": "2026-12-23T09:16:14.244Z"
+  },
+  {
+    "id": "seed-1002",
+    "orderCode": "SCH-1002",
+    "customerName": "Arjun Mehta",
+    "customerPhone": "+91 99090 44512",
+    "fulfillment": "Car Window",
+    "pickupTime": "10:30 AM",
+    "tableOrCarNote": "White Creta · GJ05",
+    "notes": "Call when outside Ashok Pan",
+    "items": [
+      {
+        "id": "vietnamese",
+        "name": "Vietnamese",
+        "category": "Coffee",
+        "price": 160,
+        "quantity": 2,
+        "image": "/images/odd-redcup.jpg"
+      },
+      {
+        "id": "coffee-cloud",
+        "name": "Coffee Cloud",
+        "category": "House Specials",
+        "price": 248,
+        "quantity": 1,
+        "image": "/images/menu-yuzu.jpg"
+      }
+    ],
+    "subtotal": 568,
+    "status": "Pending",
+    "createdAt": "2026-12-23T09:09:34.383Z",
+    "updatedAt": "2026-12-23T09:09:34.383Z"
+  },
+  {
+    "id": "seed-1001",
+    "orderCode": "SCH-1001",
+    "customerName": "Kavya Patel",
+    "customerPhone": "+91 98251 11223",
+    "fulfillment": "Curbside Takeaway",
+    "pickupTime": "ASAP (~10 mins)",
+    "notes": "Extra ice, green straw pls",
+    "items": [
+      {
+        "id": "matcha-cloud",
+        "name": "Matcha Cloud",
+        "category": "Matcha",
+        "price": 200,
+        "quantity": 2,
+        "image": "/images/menu-matcha.jpg",
+        "addOns": [
+          "Oat / Almond Milk"
+        ],
+        "addOnTotal": 50
+      },
+      {
+        "id": "sourdough-schmuckwich",
+        "name": "The Sourdough Schmuckwich",
+        "category": "Snaccc?",
+        "price": 250,
+        "quantity": 1,
+        "image": "/images/menu-flatbread.jpg"
+      }
+    ],
+    "subtotal": 750,
+    "status": "Brewing",
+    "createdAt": "2026-12-23T09:00:34.383Z",
+    "updatedAt": "2026-12-23T09:06:34.383Z"
+  },
+  {
+    "id": "seed-1003",
+    "orderCode": "SCH-1003",
+    "customerName": "Niharika Shah",
+    "customerPhone": "+91 98791 66700",
+    "fulfillment": "At the Table",
+    "pickupTime": "Now (Inside)",
+    "tableOrCarNote": "Table 3 · Near Sticky Wall",
+    "items": [
+      {
+        "id": "popcorn-latte",
+        "name": "Popcorn Latte",
+        "category": "House Specials",
+        "price": 248,
+        "quantity": 1,
+        "image": "/images/menu-cortado.jpg",
+        "addOns": [
+          "Cold Foam"
+        ],
+        "addOnTotal": 50
+      },
+      {
+        "id": "double-chocolate-cookie",
+        "name": "Double Chocolate Cookie",
+        "category": "Desserts",
+        "price": 130,
+        "quantity": 1,
+        "image": "/images/menu-croissant.jpg"
+      }
+    ],
+    "subtotal": 428,
+    "status": "Ready",
+    "createdAt": "2026-12-23T08:46:34.383Z",
+    "updatedAt": "2026-12-23T09:11:34.383Z"
+  },
+  {
+    "id": "seed-1004",
+    "orderCode": "SCH-1004",
+    "customerName": "Rohan Desai",
+    "customerPhone": "+91 97120 33099",
+    "fulfillment": "Curbside Takeaway",
+    "pickupTime": "9:00 AM",
+    "items": [
+      {
+        "id": "pookie-berry-matcha",
+        "name": "Strawberry / Pookie Berry Matcha",
+        "category": "Matcha",
+        "price": 260,
+        "quantity": 1,
+        "image": "/images/menu-matcha.jpg"
+      },
+      {
+        "id": "jalapeno-cheddar-bagel",
+        "name": "Jalapeno Cheddar Bagel",
+        "category": "Snaccc?",
+        "price": 200,
+        "quantity": 1,
+        "image": "/images/menu-croissant.jpg"
+      }
+    ],
+    "subtotal": 460,
+    "status": "Completed",
+    "createdAt": "2026-12-23T07:14:34.383Z",
+    "updatedAt": "2026-12-23T07:39:34.383Z"
+  }
+]

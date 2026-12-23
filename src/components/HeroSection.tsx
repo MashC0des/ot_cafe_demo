@@ -42,16 +42,16 @@ export function HeroSection() {
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
-                href="/order"
+                href="/book-coffee"
                 className="inline-flex h-12 items-center justify-center bg-[#F7C6D0] px-7 text-sm font-bold text-[#173F2D] transition-transform hover:-rotate-1"
               >
-                Explore Menu
+                Book Coffee
               </Link>
               <Link
-                href="/booking"
+                href="/order"
                 className="inline-flex h-12 items-center justify-center border-2 border-[#FAF5EB]/60 px-7 text-sm font-semibold text-[#FAF5EB] transition-colors hover:bg-[#FAF5EB] hover:text-[#173F2D]"
               >
-                Morning Takeaway
+                Explore Menu
               </Link>
             </div>
 
